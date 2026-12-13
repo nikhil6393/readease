@@ -19,6 +19,8 @@
       PROFILE_BY_ID: "/v1/profiles/:id",
       WORDLIST: "/v1/wordlist",
       WORDLIST_BY_ID: "/v1/wordlist/:id",
+      ACCOUNT_EXPORT: "/v1/account/export",
+      ACCOUNT_DELETE: "/v1/account",
       WORD: "/v1/words/:word",
       SUMMARY: "/v1/summary/:title",
       WRITING_CHECK: "/v1/writing/check",

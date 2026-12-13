@@ -10,6 +10,8 @@ export const API_ROUTES = Object.freeze({
   PROFILE_BY_ID: "/v1/profiles/:id",
   WORDLIST: "/v1/wordlist",
   WORDLIST_BY_ID: "/v1/wordlist/:id",
+  ACCOUNT_EXPORT: "/v1/account/export",
+  ACCOUNT_DELETE: "/v1/account",
   WORD: "/v1/words/:word",
   SUMMARY: "/v1/summary/:title",
   WRITING_CHECK: "/v1/writing/check",
@@ -67,6 +69,12 @@ export const savedWordSchema = z
 export const wordlistIdParamSchema = z.object({
   id: z.string().uuid(),
 });
+
+export const deleteAccountSchema = z
+  .object({
+    password: z.string().min(10).max(128),
+  })
+  .strict();
 
 export const wordParamSchema = z.object({
   word: z
