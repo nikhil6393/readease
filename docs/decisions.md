@@ -13,3 +13,12 @@ We chose Neon Postgres, Render (free web service), Vercel Hobby, and GitHub Acti
 ### 2026-12-13 — Agent Rules Location, Empty Scaffold Placeholders, and Workspace Manifest
 
 We placed the workspace agent rules in `AGENTS.md` at the repository root (the standard discovery path alongside `CONTRIBUTING.md`) and created `.gitkeep` files inside empty scaffold directories from `PROJECT_SPEC.md` so Git tracks the full monorepo directory structure before application code is added in later weeks. These `.gitkeep` files will be removed as each directory receives its source files. We also added a minimal `packages/contracts/package.json` manifest (with no code or dependencies) so npm workspaces resolves cleanly and `npm test` passes in CI before Week 1 code is added. We kept `ReadEase_full-stack_plan_v3.md` at the repository root as the source plan document.
+
+### 2026-12-13 — Week 1 Bundled Fonts, Icons, and Extension Test Manifest
+
+We bundled Regular (`400`) and Bold (`700`) `.woff2` files from each font's official GitHub repository, all licensed under the SIL Open Font License, Version 1.1:
+- **Lexend:** `https://raw.githubusercontent.com/googlefonts/lexend/main/fonts/lexend/webfonts/Lexend-Regular.woff2` and `Lexend-Bold.woff2` (OFL-1.1).
+- **Atkinson Hyperlegible:** `https://raw.githubusercontent.com/googlefonts/atkinson-hyperlegible/main/fonts/webfonts/AtkinsonHyperlegible-Regular.woff2` and `AtkinsonHyperlegible-Bold.woff2` (OFL-1.1).
+- **OpenDyslexic:** `https://raw.githubusercontent.com/antijingoist/opendyslexic/main/compiled/OpenDyslexic-Regular.woff2` and `OpenDyslexic-Bold.woff2` (OFL-1.1).
+
+We added a minimal `apps/extension/package.json` (with `"type": "module"` and `"test": "node --test tests/*.test.js"`, zero runtime dependencies) so `npm test` runs extension unit tests in CI, and a minimal `options/options.html` page so `manifest.json`'s `options_page` resolves cleanly until full profile controls are built in Week 2. We generated simple geometric 16, 32, 48, and 128 px PNG icons using `#1F5FBF` and `#FAF6EC` from `tokens.css`.

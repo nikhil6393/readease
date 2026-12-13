@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReadEase</title>
+    <link rel="stylesheet" href="../shared/tokens.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="row row-header">
+        <h1 class="title">ReadEase</h1>
+        <label class="toggle" for="enabled">
+          <input id="enabled" type="checkbox" aria-label="Enable ReadEase" />
+          <span>On</span>
+        </label>
+      </header>
+
+      <div class="row">
+        <label class="label" for="font">Font</label>
+        <select id="font" aria-label="Font">
+          <option value="default">Default</option>
+          <option value="opendyslexic">OpenDyslexic</option>
+          <option value="lexend">Lexend</option>
+          <option value="atkinson">Atkinson Hyperlegible</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="label-row">
+          <label class="label" for="size">Font size</label>
+          <output id="size-value" for="size">120%</output>
+        </div>
+        <input id="size" type="range" min="100" max="200" step="5" aria-label="Font size" />
+      </div>
+
+      <div class="row">
+        <div class="label-row">
+          <label class="label" for="letterSpacing">Letter spacing</label>
+          <output id="letterSpacing-value" for="letterSpacing">0.05 em</output>
+        </div>
+        <input
+          id="letterSpacing"
+          type="range"
+          min="0"
+          max="0.3"
+          step="0.01"
+          aria-label="Letter spacing"
+        />
+      </div>
+
+      <div class="row">
+        <div class="label-row">
+          <label class="label" for="wordSpacing">Word spacing</label>
+          <output id="wordSpacing-value" for="wordSpacing">0.15 em</output>
+        </div>
+        <input
+          id="wordSpacing"
+          type="range"
+          min="0"
+          max="0.6"
+          step="0.05"
+          aria-label="Word spacing"
+        />
+      </div>
+
+      <div class="row">
+        <div class="label-row">
+          <label class="label" for="lineHeight">Line height</label>
+          <output id="lineHeight-value" for="lineHeight">1.7</output>
+        </div>
+        <input
+          id="lineHeight"
+          type="range"
+          min="1.2"
+          max="2.4"
+          step="0.1"
+          aria-label="Line height"
+        />
+      </div>
+
+      <div class="row">
+        <span class="label" id="theme-label">Theme</span>
+        <div class="theme-group" role="group" aria-labelledby="theme-label">
+          <button type="button" class="theme-btn" data-theme="cream">Cream</button>
+          <button type="button" class="theme-btn" data-theme="pastelBlue">Pastel blue</button>
+          <button type="button" class="theme-btn" data-theme="pastelYellow">Pastel yellow</button>
+          <button type="button" class="theme-btn" data-theme="dark">Dark</button>
+          <button type="button" class="theme-btn" data-theme="custom">Custom</button>
+        </div>
+        <div id="custom-colors" class="custom-colors" hidden>
+          <label class="color-field" for="customBg">
+            <span>Background</span>
+            <input id="customBg" type="color" aria-label="Custom background color" />
+          </label>
+          <label class="color-field" for="customText">
+            <span>Text</span>
+            <input id="customText" type="color" aria-label="Custom text color" />
+          </label>
+        </div>
+      </div>
+
+      <footer class="row row-footer">
+        <button id="reset" type="button" class="reset-btn">Reset</button>
+      </footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
