@@ -17,6 +17,7 @@ We placed the workspace agent rules in `AGENTS.md` at the repository root (the s
 ### 2026-12-13 — Week 1 Bundled Fonts, Icons, and Extension Test Manifest
 
 We bundled Regular (`400`) and Bold (`700`) `.woff2` files from each font's official GitHub repository, all licensed under the SIL Open Font License, Version 1.1:
+
 - **Lexend:** `https://raw.githubusercontent.com/googlefonts/lexend/main/fonts/lexend/webfonts/Lexend-Regular.woff2` and `Lexend-Bold.woff2` (OFL-1.1).
 - **Atkinson Hyperlegible:** `https://raw.githubusercontent.com/googlefonts/atkinson-hyperlegible/main/fonts/webfonts/AtkinsonHyperlegible-Regular.woff2` and `AtkinsonHyperlegible-Bold.woff2` (OFL-1.1).
 - **OpenDyslexic:** `https://raw.githubusercontent.com/antijingoist/opendyslexic/main/compiled/OpenDyslexic-Regular.woff2` and `OpenDyslexic-Bold.woff2` (OFL-1.1).
@@ -26,3 +27,7 @@ We added a minimal `apps/extension/package.json` (with `"type": "module"` and `"
 ### 2026-12-13 — Week 2 Mozilla Readability.js and Reader Mode Location
 
 We downloaded `apps/extension/lib/Readability.js` from `https://raw.githubusercontent.com/mozilla/readability/main/Readability.js` (`@mozilla/readability` version `0.6.0`, Apache-2.0 License). To keep the repository layout identical to `PROJECT_SPEC.md` without adding an extra file, Reader mode lives directly inside `apps/extension/content/content.js`.
+
+### 2026-12-13 — Week 3 Health Route and Deployment Docs
+
+We placed the `GET /v1/health` route in `apps/api/src/routes/health.js` and wrote Render/Neon setup instructions in `docs/deployment.md` as requested in Week 3. We also installed all eight `PROJECT_SPEC.md` API dependencies in `apps/api/package.json` (`fastify`, `zod`, `pg`, `argon2`, `@fastify/helmet`, `@fastify/cors`, `@fastify/rate-limit`, `jsonwebtoken`) so Render's `npm ci` and CI build validate the full dependency tree from Week 3 onward.
