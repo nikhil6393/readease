@@ -82,7 +82,7 @@ function withStylePatch(patch) {
     };
   }
   const profiles = current.profiles.map((p) =>
-    p.name === current.activeProfile ? { ...p, ...patch } : p
+    p.name === current.activeProfile ? { ...p, ...patch, updatedAt: new Date().toISOString() } : p
   );
   return { ...current, profiles };
 }

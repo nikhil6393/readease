@@ -36,7 +36,11 @@
         const name = typeof item?.name === "string" ? item.name.trim().slice(0, 40) : "";
         if (!name || seen.has(name)) continue;
         seen.add(name);
-        cleaned.push({ name, ...migrateStyle(item) });
+        const profile = { name, ...migrateStyle(item) };
+        if (typeof item.id === "string" && item.id) profile.id = item.id;
+        if (typeof item.updatedAt === "string" && item.updatedAt)
+          profile.updatedAt = item.updatedAt;
+        cleaned.push(profile);
       }
       if (cleaned.length > 0) return cleaned;
     }

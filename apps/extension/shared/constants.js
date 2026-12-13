@@ -4,11 +4,31 @@
 
   ReadEase.constants = Object.freeze({
     STORAGE_KEY: "readeaseSettings",
+    TOKEN_STORAGE_KEY: "readeaseAuth",
+    API_BASE_URL: "https://readease-api.example",
     SETTINGS_VERSION: 2,
     STYLE_ELEMENT_ID: "readease-style",
+    API_ROUTES: Object.freeze({
+      HEALTH: "/v1/health",
+      AUTH_REGISTER: "/v1/auth/register",
+      AUTH_LOGIN: "/v1/auth/login",
+      AUTH_REFRESH: "/v1/auth/refresh",
+      AUTH_LOGOUT: "/v1/auth/logout",
+      PROFILES: "/v1/profiles",
+      PROFILE_BY_ID: "/v1/profiles/:id",
+      WORD: "/v1/words/:word",
+      SUMMARY: "/v1/summary/:title",
+      WRITING_CHECK: "/v1/writing/check",
+      TRANSLATE: "/v1/translate",
+    }),
     MESSAGES: Object.freeze({
       TOGGLE_READER: "TOGGLE_READER",
       TTS_CONTROL: "TTS_CONTROL",
+      AUTH_REGISTER: "AUTH_REGISTER",
+      AUTH_LOGIN: "AUTH_LOGIN",
+      AUTH_LOGOUT: "AUTH_LOGOUT",
+      AUTH_STATUS: "AUTH_STATUS",
+      SYNC_NOW: "SYNC_NOW",
     }),
     LIMITS: Object.freeze({
       size: { min: 100, max: 200, step: 5 },

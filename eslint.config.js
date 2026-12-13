@@ -67,6 +67,7 @@ export default [
         process: "readonly",
         console: "readonly",
         fetch: "readonly",
+        Response: "readonly",
         AbortController: "readonly",
         URL: "readonly",
         URLSearchParams: "readonly",

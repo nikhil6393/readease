@@ -115,6 +115,33 @@
         </section>
 
         <section class="section">
+          <h2>Account</h2>
+          <p id="auth-status" class="message">Signed out. Settings stay on this device.</p>
+          <form id="auth-form" class="fields">
+            <div class="field">
+              <label for="auth-email">Email</label>
+              <input id="auth-email" type="email" autocomplete="email" aria-label="Email" />
+            </div>
+            <div class="field">
+              <label for="auth-password">Password</label>
+              <input
+                id="auth-password"
+                type="password"
+                minlength="10"
+                autocomplete="current-password"
+                aria-label="Password"
+              />
+            </div>
+            <div class="actions">
+              <button id="sign-in-btn" type="submit">Sign in</button>
+              <button id="create-account-btn" type="button">Create account</button>
+              <button id="sign-out-btn" type="button" hidden>Sign out</button>
+            </div>
+            <p id="auth-error" class="message" role="status" hidden></p>
+          </form>
+        </section>
+
+        <section class="section">
           <h2>Site overrides</h2>
           <p id="no-overrides" hidden>No site overrides saved.</p>
           <table id="overrides-table" class="table">

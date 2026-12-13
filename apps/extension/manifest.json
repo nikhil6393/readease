@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Make any web page easier to read.",
   "permissions": ["storage", "activeTab", "scripting", "contextMenus"],
-  "host_permissions": [],
+  "host_permissions": ["https://readease-api.example/*"],
   "background": {
     "service_worker": "background/service-worker.js",
     "type": "module"

@@ -35,3 +35,7 @@ We placed the `GET /v1/health` route in `apps/api/src/routes/health.js` and wrot
 ### 2026-12-13 — Week 4 Datamuse Syllables, Shared HTTP Helper, and Contracts
 
 From the real saved response in `docs/api-samples/datamuse-sf.json`, Datamuse (`?sp=reading&md=sf`) returns `numSyllables` as an integer count (`2`) and frequency tags (`"f:91.064097"`), without syllable-split parts. We therefore map Datamuse metadata to `{ count, parts: [] }` rather than guessing hyphenated parts. We also extracted the 6-second `AbortController` fetch helper into `apps/api/src/services/http.js` to avoid duplicating timeout and error-wrapping logic across all six service modules, and placed shared route constants and Zod schemas in `packages/contracts/index.js`.
+
+### 2026-12-13 — Week 5 Extension API Base URL Placeholder
+
+Because the extension has no build step, its API URL lives in `API_BASE_URL` inside `apps/extension/shared/constants.js` (currently the placeholder `https://readease-api.example`) and in `host_permissions` in `apps/extension/manifest.json`. Once your Render API is deployed, replace `https://readease-api.example` in both places with your real Render service URL.
