@@ -3,10 +3,16 @@ import cors from "@fastify/cors";
 import helmet from "@fastify/helmet";
 import rateLimit from "@fastify/rate-limit";
 import { createPool } from "./db/pool.js";
+import { createAuthRepo } from "./db/auth-repo.js";
+import { createProfilesRepo } from "./db/profiles-repo.js";
+import { registerAuthDecorators } from "./plugins/auth.js";
 import { registerErrorHandlers } from "./plugins/errors.js";
 import { healthRoutes } from "./routes/health.js";
+import { authRoutes } from "./routes/auth.js";
+import { profilesRoutes } from "./routes/profiles.js";
 import { wordsRoutes } from "./routes/words.js";
 import { writingRoutes } from "./routes/writing.js";
+import { createAuthService } from "./services/auth.js";
 import { createCache } from "./services/cache.js";
 import { lookupWord } from "./services/dictionary.js";
 import { getSynonyms, getWordMeta } from "./services/datamuse.js";
@@ -39,6 +45,9 @@ export async function buildApp(config, deps = {}) {
   const app = Fastify({ logger });
   const pool = deps.pool || createPool(config, app.log);
   const cache = deps.cache || createCache(pool);
+  const authRepo = deps.authRepo || createAuthRepo(pool);
+  const profilesRepo = deps.profilesRepo || createProfilesRepo(pool);
+  const authService = deps.authService || createAuthService(authRepo, config.jwtSecret);
   const services = { ...DEFAULT_SERVICES, ...(deps.services || {}) };
 
   await app.register(helmet);
@@ -49,8 +58,14 @@ export async function buildApp(config, deps = {}) {
     timeWindow: "1 minute",
     addHeaders: { "retry-after": true },
   });
+  registerAuthDecorators(app, config);
   await registerErrorHandlers(app);
   await app.register(healthRoutes, { pool });
+  await app.register(authRoutes, {
+    authService,
+    authRateLimitMax: config.authRateLimitMax ?? 10,
+  });
+  await app.register(profilesRoutes, { profilesRepo });
   await app.register(wordsRoutes, { cache, services });
   await app.register(writingRoutes, { cache, services });
 

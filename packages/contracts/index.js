@@ -2,6 +2,12 @@ import { z } from "zod";
 
 export const API_ROUTES = Object.freeze({
   HEALTH: "/v1/health",
+  AUTH_REGISTER: "/v1/auth/register",
+  AUTH_LOGIN: "/v1/auth/login",
+  AUTH_REFRESH: "/v1/auth/refresh",
+  AUTH_LOGOUT: "/v1/auth/logout",
+  PROFILES: "/v1/profiles",
+  PROFILE_BY_ID: "/v1/profiles/:id",
   WORD: "/v1/words/:word",
   SUMMARY: "/v1/summary/:title",
   WRITING_CHECK: "/v1/writing/check",
@@ -9,6 +15,45 @@ export const API_ROUTES = Object.freeze({
 });
 
 export const TRANSLATE_TARGETS = ["hi", "es", "fr", "de", "ar"];
+
+export const authCredentialsSchema = z
+  .object({
+    email: z.string().trim().email().max(254),
+    password: z.string().min(10, "Password must be at least 10 characters.").max(128),
+  })
+  .strict();
+
+export const refreshTokenSchema = z
+  .object({
+    refreshToken: z.string().min(16).max(256),
+  })
+  .strict();
+
+export const profileSettingsSchema = z
+  .object({
+    font: z.enum(["default", "opendyslexic", "lexend", "atkinson"]),
+    size: z.number().min(100).max(200),
+    letterSpacing: z.number().min(0).max(0.3),
+    wordSpacing: z.number().min(0).max(0.6),
+    lineHeight: z.number().min(1.2).max(2.4),
+    theme: z.enum(["cream", "pastelBlue", "pastelYellow", "dark", "custom"]),
+    customBg: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+    customText: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  })
+  .strict();
+
+export const profileInputSchema = z
+  .object({
+    name: z.string().trim().min(1).max(40),
+    settings: profileSettingsSchema,
+    isActive: z.boolean().optional().default(false),
+    updatedAt: z.string().datetime().optional(),
+  })
+  .strict();
+
+export const profileIdParamSchema = z.object({
+  id: z.string().uuid(),
+});
 
 export const wordParamSchema = z.object({
   word: z
