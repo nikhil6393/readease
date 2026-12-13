@@ -1,0 +1,22 @@
+:root {
+  --color-accent: #1f5fbf;
+  --color-text: #1a1a1a;
+  --color-background: #faf6ec;
+  --color-border: #d8d2c2;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  --radius-4: 4px;
+
+  --font-family-base: "Lexend", system-ui, sans-serif;
+
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-20: 20px;
+  --font-size-28: 28px;
+}
