@@ -39,6 +39,9 @@
         "content/ruler.js",
         "content/focus.js",
         "content/tts.js",
+        "content/wordcard.js",
+        "content/hardwords.js",
+        "content/writing.js",
         "content/content.js"
       ]
     }

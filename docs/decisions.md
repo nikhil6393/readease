@@ -39,3 +39,7 @@ From the real saved response in `docs/api-samples/datamuse-sf.json`, Datamuse (`
 ### 2026-12-13 — Week 5 Extension API Base URL Placeholder
 
 Because the extension has no build step, its API URL lives in `API_BASE_URL` inside `apps/extension/shared/constants.js` (currently the placeholder `https://readease-api.example`) and in `host_permissions` in `apps/extension/manifest.json`. Once your Render API is deployed, replace `https://readease-api.example` in both places with your real Render service URL.
+
+### 2026-12-13 — Week 6 Hard-Word Highlighting Module
+
+We placed the `IntersectionObserver` hard-word scanner in `apps/extension/content/hardwords.js` (loaded after `content/wordcard.js` in `manifest.json`) so both `wordcard.js` and `hardwords.js` stay single-purpose and under 200 lines.

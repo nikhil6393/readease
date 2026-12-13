@@ -1,6 +1,6 @@
 // Applies page styles, coordinates reading aids, and toggles Reader mode.
 (function initContent(root) {
-  const { constants, settings, ruler, focus, tts } = root.ReadEase;
+  const { constants, settings, ruler, focus, tts, wordcard, hardwords } = root.ReadEase;
   const READER_ID = "readease-reader-overlay";
   const NOTICE_ID = "readease-notice";
   let currentSettings = null;
@@ -38,6 +38,7 @@
     currentSettings = active;
     ruler.setEnabled(active.ruler);
     focus.setEnabled(active.focus);
+    hardwords.setEnabled(active.hardWords);
     tts.configure(active);
     const existing = document.getElementById(constants.STYLE_ELEMENT_ID);
     if (!active.enabled) {
@@ -138,6 +139,12 @@
     if (message?.type === constants.MESSAGES.TOGGLE_READER) toggleReader();
     if (message?.type === constants.MESSAGES.TTS_CONTROL)
       tts.handleControl(message.payload?.action);
+    if (message?.type === constants.MESSAGES.OPEN_WORD_CARD) {
+      wordcard.openWordCard(message.payload?.word || "");
+    }
+    if (message?.type === constants.MESSAGES.OPEN_SUMMARY_CARD) {
+      wordcard.openSummaryCard(message.payload?.title || "");
+    }
   });
 
   // Docs: https://developer.chrome.com/docs/extensions/reference/api/storage#event-onChanged

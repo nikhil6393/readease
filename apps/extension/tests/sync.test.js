@@ -125,3 +125,40 @@ test("apiClient clears tokens when refresh fails and handles network offline", a
   assert.equal(offline.ok, false);
   assert.equal(offline.status, 0);
 });
+
+test("word card cache serves hits offline, expires after 30 days, and evicts oldest over 1000", async () => {
+  let now = 1_000_000;
+  let fetchCount = 0;
+  const storage = makeFakeStorage();
+  const client = createApiClient({
+    baseUrl: "https://readease-api.example",
+    storageArea: storage,
+    nowFn: () => now,
+    fetchImpl: async (url) => {
+      fetchCount += 1;
+      const word = url.split("/").pop();
+      return new Response(JSON.stringify({ word, meanings: [] }), { status: 200 });
+    },
+  });
+
+  const first = await client.getWordCard("Reading");
+  assert.equal(first.ok, true);
+  assert.equal(fetchCount, 1);
+
+  const second = await client.getWordCard("reading");
+  assert.equal(second.fromCache, true);
+  assert.equal(fetchCount, 1);
+
+  now += 31 * 24 * 60 * 60 * 1000;
+  await client.getWordCard("reading");
+  assert.equal(fetchCount, 2);
+
+  for (let i = 0; i < 1005; i += 1) {
+    now += 10;
+    await client.getWordCard(`word${i}`);
+  }
+  const map = storage.store.readeaseWordCache;
+  assert.equal(Object.keys(map).length, 1000);
+  assert.equal(map.reading, undefined);
+  assert.ok(map.word1004);
+});

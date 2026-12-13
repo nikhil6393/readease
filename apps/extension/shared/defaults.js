@@ -26,6 +26,7 @@
       enabled: true,
       ruler: false,
       focus: false,
+      hardWords: false,
       voice: "",
       speed: 1,
       activeProfile: "Everyday",

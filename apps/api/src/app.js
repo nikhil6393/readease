@@ -5,11 +5,13 @@ import rateLimit from "@fastify/rate-limit";
 import { createPool } from "./db/pool.js";
 import { createAuthRepo } from "./db/auth-repo.js";
 import { createProfilesRepo } from "./db/profiles-repo.js";
+import { createWordlistRepo } from "./db/wordlist-repo.js";
 import { registerAuthDecorators } from "./plugins/auth.js";
 import { registerErrorHandlers } from "./plugins/errors.js";
 import { healthRoutes } from "./routes/health.js";
 import { authRoutes } from "./routes/auth.js";
 import { profilesRoutes } from "./routes/profiles.js";
+import { wordlistRoutes } from "./routes/wordlist.js";
 import { wordsRoutes } from "./routes/words.js";
 import { writingRoutes } from "./routes/writing.js";
 import { createAuthService } from "./services/auth.js";
@@ -47,6 +49,7 @@ export async function buildApp(config, deps = {}) {
   const cache = deps.cache || createCache(pool);
   const authRepo = deps.authRepo || createAuthRepo(pool);
   const profilesRepo = deps.profilesRepo || createProfilesRepo(pool);
+  const wordlistRepo = deps.wordlistRepo || createWordlistRepo(pool);
   const authService = deps.authService || createAuthService(authRepo, config.jwtSecret);
   const services = { ...DEFAULT_SERVICES, ...(deps.services || {}) };
 
@@ -66,6 +69,7 @@ export async function buildApp(config, deps = {}) {
     authRateLimitMax: config.authRateLimitMax ?? 10,
   });
   await app.register(profilesRoutes, { profilesRepo });
+  await app.register(wordlistRoutes, { wordlistRepo });
   await app.register(wordsRoutes, { cache, services });
   await app.register(writingRoutes, { cache, services });
 

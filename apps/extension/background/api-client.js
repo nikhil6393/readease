@@ -1,10 +1,15 @@
-// API fetch wrapper with access token attachment and single-flight 401 refresh.
+// API fetch wrapper, token refresh, and 1000-entry offline word-card cache.
+const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+const MAX_CACHE_ENTRIES = 1000;
+
 export function createApiClient({
   baseUrl = globalThis.ReadEase.constants.API_BASE_URL,
   storageArea = globalThis.chrome?.storage?.local,
   tokenKey = globalThis.ReadEase.constants.TOKEN_STORAGE_KEY,
+  wordCacheKey = globalThis.ReadEase.constants.WORD_CACHE_KEY,
   routes = globalThis.ReadEase.constants.API_ROUTES,
   fetchImpl = globalThis.fetch,
+  nowFn = Date.now,
 } = {}) {
   let refreshInFlight = null;
 
@@ -107,5 +112,41 @@ export function createApiClient({
     return { ok: true, status: 204, data: null, error: null };
   }
 
-  return { request, login, logout, readAuth, writeAuth };
+  async function readCacheMap() {
+    const stored = await storageArea.get(wordCacheKey);
+    const map = stored?.[wordCacheKey];
+    return map && typeof map === "object" ? map : {};
+  }
+
+  function pruneCacheMap(map, now) {
+    const entries = Object.entries(map).filter(([, item]) => now - item.savedAt < THIRTY_DAYS_MS);
+    if (entries.length > MAX_CACHE_ENTRIES) {
+      entries.sort((a, b) => a[1].savedAt - b[1].savedAt);
+      entries.splice(0, entries.length - MAX_CACHE_ENTRIES);
+    }
+    return Object.fromEntries(entries);
+  }
+
+  async function getCachedWord(word) {
+    const key = word.trim().toLowerCase();
+    const map = await readCacheMap();
+    const entry = map[key];
+    if (!entry || nowFn() - entry.savedAt >= THIRTY_DAYS_MS) return null;
+    return entry.data;
+  }
+
+  async function getWordCard(word) {
+    const key = word.trim().toLowerCase();
+    const cached = await getCachedWord(key);
+    if (cached) return { ok: true, status: 200, data: cached, error: null, fromCache: true };
+    const res = await request(routes.WORD.replace(":word", encodeURIComponent(key)));
+    if (res.ok && res.data) {
+      const map = await readCacheMap();
+      map[key] = { data: res.data, savedAt: nowFn() };
+      await storageArea.set({ [wordCacheKey]: pruneCacheMap(map, nowFn()) });
+    }
+    return res;
+  }
+
+  return { request, login, logout, readAuth, writeAuth, getCachedWord, getWordCard };
 }
