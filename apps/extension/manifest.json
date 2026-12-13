@@ -38,6 +38,7 @@
         "shared/messages.js",
         "content/ruler.js",
         "content/focus.js",
+        "content/tts.js",
         "content/content.js"
       ]
     }

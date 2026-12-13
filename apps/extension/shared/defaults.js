@@ -26,6 +26,8 @@
       enabled: true,
       ruler: false,
       focus: false,
+      voice: "",
+      speed: 1,
       activeProfile: "Everyday",
       profiles: PROFILES,
       siteOverrides: Object.freeze({}),

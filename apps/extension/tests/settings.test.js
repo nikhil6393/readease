@@ -88,9 +88,11 @@ test("loadSettings and saveSettings persist Week 2 profiles and overrides", asyn
     },
   };
 
-  const next = { ...defaults.SETTINGS, ruler: true, focus: true };
+  const next = { ...defaults.SETTINGS, ruler: true, focus: true, voice: "Alex", speed: 1.3 };
   await settings.saveSettings(next, fakeSync);
   const reloaded = await settings.loadSettings(fakeSync);
   assert.equal(reloaded.ruler, true);
   assert.equal(reloaded.focus, true);
+  assert.equal(reloaded.voice, "Alex");
+  assert.equal(reloaded.speed, 1.3);
 });

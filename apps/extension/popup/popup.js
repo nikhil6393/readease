@@ -14,6 +14,7 @@ const styleFields = [
   "customText",
 ];
 const topFields = ["enabled", "ruler", "focus"];
+const ttsFields = ["voice", "speed"];
 let current = { ...defaults.SETTINGS };
 let activeTabId = null;
 let activeHost = "";
@@ -30,9 +31,29 @@ function renderProfiles(state) {
   select.value = state.activeProfile;
 }
 
+function renderVoices(selectedVoice) {
+  const select = document.getElementById("voice");
+  const voices = globalThis.speechSynthesis ? globalThis.speechSynthesis.getVoices() : [];
+  select.replaceChildren();
+  const base = document.createElement("option");
+  base.value = "";
+  base.textContent = "Default";
+  select.appendChild(base);
+  for (const voice of voices) {
+    const option = document.createElement("option");
+    option.value = voice.name;
+    option.textContent = `${voice.name} (${voice.lang})`;
+    select.appendChild(option);
+  }
+  select.value = selectedVoice || "";
+}
+
 function render(state) {
   current = state;
   renderProfiles(state);
+  renderVoices(state.voice);
+  document.getElementById("speed").value = String(state.speed);
+  document.getElementById("speed-value").textContent = `${state.speed}x`;
   for (const id of topFields) document.getElementById(id).checked = Boolean(state[id]);
   const resolved = settings.resolveForHost(state, activeHost);
   const siteBox = document.getElementById("siteOverride");
@@ -83,6 +104,21 @@ function bindEvents() {
     document
       .getElementById(id)
       .addEventListener("change", (e) => persist({ ...current, [id]: e.target.checked }));
+  }
+  for (const id of ttsFields) {
+    const el = document.getElementById(id);
+    el.addEventListener(el.type === "range" ? "input" : "change", () => {
+      persist({ ...current, [id]: el.type === "range" ? Number(el.value) : el.value });
+    });
+  }
+  for (const action of ["pause", "resume", "stop"]) {
+    document.getElementById(`tts-${action}`).addEventListener("click", () => {
+      if (activeTabId)
+        messages.sendToTab(activeTabId, constants.MESSAGES.TTS_CONTROL, { action }).catch(() => {});
+    });
+  }
+  if (globalThis.speechSynthesis) {
+    globalThis.speechSynthesis.addEventListener("voiceschanged", () => renderVoices(current.voice));
   }
   document
     .getElementById("activeProfile")

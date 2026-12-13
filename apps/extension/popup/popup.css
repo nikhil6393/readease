@@ -110,7 +110,8 @@ input[type="range"] {
   accent-color: var(--color-accent);
 }
 
-.theme-group {
+.theme-group,
+.tts-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-8);

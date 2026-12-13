@@ -54,6 +54,7 @@ export default [
         globalThis: "readonly",
         window: "readonly",
         document: "readonly",
+        speechSynthesis: "readonly",
         fetch: "readonly",
         URL: "readonly",
       },

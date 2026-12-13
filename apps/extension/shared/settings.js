@@ -67,6 +67,8 @@
       enabled: typeof src.enabled === "boolean" ? src.enabled : true,
       ruler: typeof src.ruler === "boolean" ? src.ruler : false,
       focus: typeof src.focus === "boolean" ? src.focus : false,
+      voice: typeof src.voice === "string" ? src.voice : "",
+      speed: clampNumber(src.speed, ReadEase.constants.LIMITS.speed, 1),
       activeProfile: hasActive ? src.activeProfile : profiles[0].name,
       profiles,
       siteOverrides: migrateOverrides(src.siteOverrides),
