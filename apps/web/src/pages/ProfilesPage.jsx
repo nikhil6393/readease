@@ -58,15 +58,18 @@ export function ProfilesPage({ client }) {
   }
 
   async function setActive(profile) {
-    await client.request(API_ROUTES.PROFILE_BY_ID.replace(":id", profile.id), {
+    setError("");
+    const res = await client.request(API_ROUTES.PROFILE_BY_ID.replace(":id", profile.id), {
       method: "PUT",
       body: JSON.stringify({ name: profile.name, settings: profile.settings, isActive: true }),
     });
+    if (!res.ok) return setError(res.error);
     await loadProfiles();
   }
 
   async function duplicateProfile(profile) {
-    await client.request(API_ROUTES.PROFILES, {
+    setError("");
+    const res = await client.request(API_ROUTES.PROFILES, {
       method: "POST",
       body: JSON.stringify({
         name: `${profile.name} copy`.slice(0, 40),
@@ -74,11 +77,16 @@ export function ProfilesPage({ client }) {
         isActive: false,
       }),
     });
+    if (!res.ok) return setError(res.error);
     await loadProfiles();
   }
 
   async function deleteProfile(id) {
-    await client.request(API_ROUTES.PROFILE_BY_ID.replace(":id", id), { method: "DELETE" });
+    setError("");
+    const res = await client.request(API_ROUTES.PROFILE_BY_ID.replace(":id", id), {
+      method: "DELETE",
+    });
+    if (!res.ok) return setError(res.error);
     if (editingId === id) resetForm();
     await loadProfiles();
   }

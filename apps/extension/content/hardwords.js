@@ -59,10 +59,22 @@
     if (hardSet.size) decorateParagraph(paragraph, hardSet);
   }
 
+  function clearHardWords() {
+    for (const span of document.querySelectorAll(`span.${HARD_CLASS}`)) {
+      const parent = span.parentNode;
+      if (!parent) continue;
+      parent.replaceChild(document.createTextNode(span.textContent || ""), span);
+      parent.normalize();
+    }
+    for (const p of document.querySelectorAll("p[data-readease-hard-checked]")) {
+      delete p.dataset.readeaseHardChecked;
+    }
+  }
+
   function setEnabled(next) {
     enabled = Boolean(next);
     if (observer) observer.disconnect();
-    if (!enabled) return;
+    if (!enabled) return clearHardWords();
     // Docs: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver
     observer = new IntersectionObserver((entries) => {
       for (const entry of entries) if (entry.isIntersecting) processParagraph(entry.target);
