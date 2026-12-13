@@ -27,6 +27,7 @@
       ruler: false,
       focus: false,
       hardWords: false,
+      readableLayout: true,
       studyConsent: false,
       voice: "",
       speed: 1,

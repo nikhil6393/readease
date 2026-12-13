@@ -51,3 +51,7 @@ Because the deployed dashboard (`vercel.app`) and API (`onrender.com`) live on s
 ### 2026-12-13 — Week 8 Vercel SPA Rewrite and Extension Permissions
 
 We added `apps/web/vercel.json` with a catch-all rewrite to `/index.html` so React Router paths (`/profiles`, `/words`, `/account`) work on browser refresh when `apps/web` is deployed on Vercel. In `apps/extension/manifest.json`, we removed the unused `"scripting"` permission discovered during the security pass so only actively used permissions (`storage`, `activeTab`, `contextMenus`) remain.
+
+### 2026-12-13 — Readable Layout Lock (`left-align`, `65ch`, underlined links)
+
+We added `readableLayout` (default `true`, toggleable in the popup) to `apps/extension/content/content.js` and `shared/defaults.js` to enforce left alignment (removing justified text), cap paragraph/list measure at `65ch`, and keep links underlined across all themes.

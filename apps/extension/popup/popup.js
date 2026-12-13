@@ -13,7 +13,7 @@ const styleFields = [
   "customBg",
   "customText",
 ];
-const topFields = ["enabled", "ruler", "focus", "hardWords"];
+const topFields = ["enabled", "ruler", "focus", "hardWords", "readableLayout"];
 const ttsFields = ["voice", "speed"];
 let current = { ...defaults.SETTINGS };
 let activeTabId = null;

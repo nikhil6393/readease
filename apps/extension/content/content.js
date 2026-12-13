@@ -12,7 +12,7 @@
     return constants.THEMES[style.theme] || constants.THEMES.cream;
   }
 
-  function buildCss(style) {
+  function buildCss(style, readableLayout) {
     const font = constants.FONTS[style.font] || constants.FONTS.lexend;
     const theme = resolveTheme(style);
     const exclude =
@@ -31,6 +31,9 @@
       "  line-height: var(--readease-line) !important; color: var(--readease-text) !important;",
       "}",
       "body, main, article, section, header, nav, aside, footer, div { background-color: var(--readease-bg) !important; }",
+      readableLayout
+        ? "body, p, li, dd, dt, blockquote, h1, h2, h3, h4, h5, h6 { text-align: left !important; }\np, li, dd, blockquote { max-width: 65ch !important; }\na { text-decoration: underline !important; }"
+        : "",
     ].join("\n");
   }
 
@@ -67,7 +70,7 @@
     const styleEl = existing || document.createElement("style");
     styleEl.id = constants.STYLE_ELEMENT_ID;
     if (!styleEl.isConnected) (document.head || document.documentElement).appendChild(styleEl);
-    const nextCss = buildCss(style);
+    const nextCss = buildCss(style, active.readableLayout);
     if (styleEl.textContent !== nextCss) styleEl.textContent = nextCss;
   }
 
