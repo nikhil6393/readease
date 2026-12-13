@@ -34,7 +34,25 @@
     ].join("\n");
   }
 
+  function ensureFonts() {
+    if (document.getElementById("readease-fonts") || !root.chrome?.runtime?.getURL) return;
+    const style = document.createElement("style");
+    style.id = "readease-fonts";
+    const rule = (family, file, weight) =>
+      `@font-face{font-family:"${family}";src:url("${root.chrome.runtime.getURL(`assets/fonts/${file}`)}") format("woff2");font-weight:${weight};font-style:normal;font-display:swap;}`;
+    style.textContent = [
+      rule("Lexend", "Lexend-Regular.woff2", 400),
+      rule("Lexend", "Lexend-Bold.woff2", 700),
+      rule("Atkinson Hyperlegible", "AtkinsonHyperlegible-Regular.woff2", 400),
+      rule("Atkinson Hyperlegible", "AtkinsonHyperlegible-Bold.woff2", 700),
+      rule("OpenDyslexic", "OpenDyslexic-Regular.woff2", 400),
+      rule("OpenDyslexic", "OpenDyslexic-Bold.woff2", 700),
+    ].join("");
+    (document.head || document.documentElement).appendChild(style);
+  }
+
   function applyState(active) {
+    ensureFonts();
     currentSettings = active;
     ruler.setEnabled(active.ruler);
     focus.setEnabled(active.focus);

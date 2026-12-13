@@ -65,6 +65,7 @@ export default [
     languageOptions: {
       globals: {
         process: "readonly",
+        Buffer: "readonly",
         console: "readonly",
         fetch: "readonly",
         Response: "readonly",

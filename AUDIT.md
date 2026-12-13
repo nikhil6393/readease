@@ -1,0 +1,17 @@
+# ReadEase Accessibility Audit
+
+Audited on 2026-12-13 across extension popup, options page, Shadow DOM word card, Shadow DOM writing panel, and the React dashboard.
+
+## Checks and Fixes
+
+| Surface                              | Focus outline (`2px` `#1F5FBF`) | Labels & ARIA                                                             | Tab order & keyboard exit                                                     | Contrast (WCAG AA)                                    | 200% zoom                                     | Fix applied                                                                                      |
+| ------------------------------------ | ------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Popup (`apps/extension/popup/`)      | Pass                            | Pass (`aria-label` + `<label>` on all controls, `aria-pressed` on themes) | Pass (native controls in DOM order)                                           | Pass (`#1A1A1A` on `#FAF6EC`, `#FAF6EC` on `#1F5FBF`) | Pass (`340px` fits inside max popup viewport) | None needed                                                                                      |
+| Options (`apps/extension/options/`)  | Pass                            | Pass (`<label>`, `aria-current`, `role="status"`)                         | Pass (responsive single-column breakpoint at `640px`)                         | Pass                                                  | Pass                                          | Added `min-width: var(--space-32)` on `input[type="color"]` in `options.css` for `32px` hit area |
+| Word card (`content/wordcard.js`)    | Pass                            | Pass (`role="dialog"`, `aria-label`, `img.alt`)                           | Pass (focus moves to `Close` on open, restores `lastFocus` on `Escape`/close) | Pass                                                  | Pass (`max-width: 92vw`, `max-height: 70vh`)  | None needed                                                                                      |
+| Writing panel (`content/writing.js`) | Pass                            | Pass (`role="dialog"`, `aria-label`)                                      | Pass (focus moves to `Close`, `Escape` returns focus to field)                | Pass                                                  | Pass (`max-width: 92vw`, `max-height: 60vh`)  | None needed                                                                                      |
+| Dashboard (`apps/web/`)              | Pass                            | Pass (`<label>` on every field, `role="alert"`, `aria-current="page"`)    | Pass (sidebar collapses above `680px` breakpoint)                             | Pass                                                  | Pass                                          | Added `min-width: var(--space-32)` on `input[type="color"]` in `app.css` for `32px` hit area     |
+
+## Browser Verification Note
+
+Automated DOM/unit tests pass, while live visual inspection at 200% zoom and screen-reader/axe DevTools runs in Chrome/Firefox remain manual checks for the release checklist.

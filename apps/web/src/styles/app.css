@@ -132,6 +132,12 @@ button {
   cursor: pointer;
 }
 
+input[type="color"] {
+  min-width: var(--space-32);
+  padding: 0;
+  border: 1px solid var(--color-border);
+}
+
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;

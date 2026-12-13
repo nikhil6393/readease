@@ -51,5 +51,11 @@
       "resources": ["assets/fonts/*.woff2"],
       "matches": ["http://*/*", "https://*/*"]
     }
-  ]
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "readease@nikhil.example",
+      "strict_min_version": "115.0"
+    }
+  }
 }
