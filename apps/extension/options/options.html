@@ -5,17 +5,132 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ReadEase Options</title>
     <link rel="stylesheet" href="../shared/tokens.css" />
+    <link rel="stylesheet" href="options.css" />
   </head>
-  <body
-    style="
-      margin: var(--space-24);
-      background: var(--color-background);
-      color: var(--color-text);
-      font-family: var(--font-family-base);
-      font-size: var(--font-size-16);
-    "
-  >
-    <h1 style="font-size: var(--font-size-20); margin: 0 0 var(--space-12)">ReadEase options</h1>
-    <p style="margin: 0">Profile and per-site settings will be added here in Week 2.</p>
+  <body>
+    <header class="topbar">
+      <h1>ReadEase settings</h1>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Profiles">
+        <h2>Profiles</h2>
+        <ul id="profile-list" class="profile-list"></ul>
+
+        <form id="create-form" class="inline-form">
+          <label for="new-name">New profile name</label>
+          <div class="inline-row">
+            <input id="new-name" type="text" maxlength="40" aria-label="New profile name" />
+            <button type="submit">Create</button>
+          </div>
+        </form>
+        <p id="options-message" class="message" role="status" hidden></p>
+      </aside>
+
+      <main class="main">
+        <section class="section">
+          <div class="section-head">
+            <h2 id="selected-heading">Profile</h2>
+            <div class="actions">
+              <button id="set-active-btn" type="button">Set active</button>
+              <button id="duplicate-btn" type="button">Duplicate</button>
+              <button id="delete-btn" type="button">Delete</button>
+            </div>
+          </div>
+
+          <form id="rename-form" class="inline-row">
+            <label for="rename-input">Rename profile</label>
+            <input id="rename-input" type="text" maxlength="40" aria-label="Rename profile" />
+            <button type="submit">Rename</button>
+          </form>
+
+          <div class="fields">
+            <div class="field">
+              <label for="font">Font</label>
+              <select id="font" aria-label="Font">
+                <option value="default">Default</option>
+                <option value="opendyslexic">OpenDyslexic</option>
+                <option value="lexend">Lexend</option>
+                <option value="atkinson">Atkinson Hyperlegible</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="size">Font size (<output id="size-value">120%</output>)</label>
+              <input id="size" type="range" min="100" max="200" step="5" aria-label="Font size" />
+            </div>
+            <div class="field">
+              <label for="letterSpacing"
+                >Letter spacing (<output id="letterSpacing-value">0.05 em</output>)</label
+              >
+              <input
+                id="letterSpacing"
+                type="range"
+                min="0"
+                max="0.3"
+                step="0.01"
+                aria-label="Letter spacing"
+              />
+            </div>
+            <div class="field">
+              <label for="wordSpacing"
+                >Word spacing (<output id="wordSpacing-value">0.15 em</output>)</label
+              >
+              <input
+                id="wordSpacing"
+                type="range"
+                min="0"
+                max="0.6"
+                step="0.05"
+                aria-label="Word spacing"
+              />
+            </div>
+            <div class="field">
+              <label for="lineHeight"
+                >Line height (<output id="lineHeight-value">1.7</output>)</label
+              >
+              <input
+                id="lineHeight"
+                type="range"
+                min="1.2"
+                max="2.4"
+                step="0.1"
+                aria-label="Line height"
+              />
+            </div>
+            <div class="field">
+              <label for="theme">Theme</label>
+              <select id="theme" aria-label="Theme">
+                <option value="cream">Cream</option>
+                <option value="pastelBlue">Pastel blue</option>
+                <option value="pastelYellow">Pastel yellow</option>
+                <option value="dark">Dark</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div id="custom-colors" class="inline-row" hidden>
+              <label for="customBg">Background <input id="customBg" type="color" /></label>
+              <label for="customText">Text <input id="customText" type="color" /></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Site overrides</h2>
+          <p id="no-overrides" hidden>No site overrides saved.</p>
+          <table id="overrides-table" class="table">
+            <thead>
+              <tr>
+                <th>Site</th>
+                <th>Theme</th>
+                <th>Font</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="overrides-body"></tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="options.js"></script>
   </body>
 </html>

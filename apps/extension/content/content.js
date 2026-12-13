@@ -1,86 +1,156 @@
-// Injects and updates ReadEase reading styles on the active web page.
+// Applies page styles, coordinates reading aids, and toggles Reader mode.
 (function initContent(root) {
-  const { constants, settings } = root.ReadEase;
+  const { constants, settings, ruler, focus } = root.ReadEase;
+  const READER_ID = "readease-reader-overlay";
+  const NOTICE_ID = "readease-notice";
   let currentSettings = null;
   let observerTimer = null;
+  let noticeTimer = null;
 
-  function resolveTheme(active) {
-    if (active.theme === "custom") {
-      return { background: active.customBg, text: active.customText };
-    }
-    return constants.THEMES[active.theme] || constants.THEMES.cream;
+  function resolveTheme(style) {
+    if (style.theme === "custom") return { background: style.customBg, text: style.customText };
+    return constants.THEMES[style.theme] || constants.THEMES.cream;
   }
 
-  function buildCss(active) {
-    const font = constants.FONTS[active.font] || constants.FONTS.lexend;
-    const theme = resolveTheme(active);
+  function buildCss(style) {
+    const font = constants.FONTS[style.font] || constants.FONTS.lexend;
+    const theme = resolveTheme(style);
     const exclude =
       ":not(code):not(pre):not(kbd):not(samp):not(svg):not(svg *):not(canvas):not(video):not(img)" +
       ':not([class*="icon"]):not([class*="Icon"]):not(.fa):not(.fas):not(.far):not(.fab):not(.material-icons)';
-
     return [
       ":root {",
-      `  --readease-font: ${font.css};`,
-      `  --readease-size: ${active.size}%;`,
-      `  --readease-letter: ${active.letterSpacing}em;`,
-      `  --readease-word: ${active.wordSpacing}em;`,
-      `  --readease-line: ${active.lineHeight};`,
-      `  --readease-bg: ${theme.background};`,
-      `  --readease-text: ${theme.text};`,
+      `  --readease-font: ${font.css}; --readease-size: ${style.size}%;`,
+      `  --readease-letter: ${style.letterSpacing}em; --readease-word: ${style.wordSpacing}em;`,
+      `  --readease-line: ${style.lineHeight}; --readease-bg: ${theme.background}; --readease-text: ${theme.text};`,
       "}",
-      `html { font-size: var(--readease-size) !important; background-color: var(--readease-bg) !important; }`,
+      "html { font-size: var(--readease-size) !important; background-color: var(--readease-bg) !important; }",
       `body, body *${exclude} {`,
-      active.font !== "default" ? "  font-family: var(--readease-font) !important;" : "",
-      "  letter-spacing: var(--readease-letter) !important;",
-      "  word-spacing: var(--readease-word) !important;",
-      "  line-height: var(--readease-line) !important;",
-      "  color: var(--readease-text) !important;",
+      style.font !== "default" ? "  font-family: var(--readease-font) !important;" : "",
+      "  letter-spacing: var(--readease-letter) !important; word-spacing: var(--readease-word) !important;",
+      "  line-height: var(--readease-line) !important; color: var(--readease-text) !important;",
       "}",
-      "body, main, article, section, header, nav, aside, footer, div {",
-      "  background-color: var(--readease-bg) !important;",
-      "}",
+      "body, main, article, section, header, nav, aside, footer, div { background-color: var(--readease-bg) !important; }",
     ].join("\n");
   }
 
-  function removeStyle() {
-    const existing = document.getElementById(constants.STYLE_ELEMENT_ID);
-    if (existing) existing.remove();
-  }
-
-  function applyStyle(active) {
+  function applyState(active) {
     currentSettings = active;
+    ruler.setEnabled(active.ruler);
+    focus.setEnabled(active.focus);
+    const existing = document.getElementById(constants.STYLE_ELEMENT_ID);
     if (!active.enabled) {
-      removeStyle();
+      if (existing) existing.remove();
       return;
     }
-    let styleEl = document.getElementById(constants.STYLE_ELEMENT_ID);
-    if (!styleEl) {
-      styleEl = document.createElement("style");
-      styleEl.id = constants.STYLE_ELEMENT_ID;
-      (document.head || document.documentElement).appendChild(styleEl);
-    }
-    const nextCss = buildCss(active);
+    const { style } = settings.resolveForHost(active, root.location.hostname);
+    const styleEl = existing || document.createElement("style");
+    styleEl.id = constants.STYLE_ELEMENT_ID;
+    if (!styleEl.isConnected) (document.head || document.documentElement).appendChild(styleEl);
+    const nextCss = buildCss(style);
     if (styleEl.textContent !== nextCss) styleEl.textContent = nextCss;
   }
 
-  function watchDomChanges() {
-    // Docs: https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver
-    const observer = new MutationObserver(() => {
-      if (!currentSettings?.enabled) return;
-      root.clearTimeout(observerTimer);
-      observerTimer = root.setTimeout(() => applyStyle(currentSettings), 200);
-    });
-    observer.observe(document.documentElement, { childList: true, subtree: true });
+  function showNotice(text) {
+    let el = document.getElementById(NOTICE_ID);
+    if (!el) {
+      el = document.createElement("div");
+      el.id = NOTICE_ID;
+      el.setAttribute("role", "status");
+      document.documentElement.appendChild(el);
+    }
+    el.textContent = text;
+    root.clearTimeout(noticeTimer);
+    noticeTimer = root.setTimeout(() => el.remove(), 4000);
   }
+
+  function sanitizeFragment(html) {
+    const doc = new root.DOMParser().parseFromString(html, "text/html");
+    for (const bad of doc.querySelectorAll("script, iframe, object, embed, style")) bad.remove();
+    for (const el of doc.querySelectorAll("*")) {
+      for (const attr of [...el.attributes]) {
+        if (
+          attr.name.startsWith("on") ||
+          attr.value.trim().toLowerCase().startsWith("javascript:")
+        ) {
+          el.removeAttribute(attr.name);
+        }
+      }
+    }
+    const fragment = document.createDocumentFragment();
+    fragment.append(...doc.body.childNodes);
+    return fragment;
+  }
+
+  function closeReader() {
+    const overlay = document.getElementById(READER_ID);
+    if (overlay) overlay.remove();
+  }
+
+  function toggleReader() {
+    if (document.getElementById(READER_ID)) return closeReader();
+    const article = new root.Readability(document.cloneNode(true)).parse();
+    if (!article || !article.content) return showNotice("This page cannot be simplified.");
+    const { style } = settings.resolveForHost(currentSettings, root.location.hostname);
+    const theme = resolveTheme(style);
+    const font = constants.FONTS[style.font] || constants.FONTS.lexend;
+    const overlay = document.createElement("div");
+    overlay.id = READER_ID;
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-label", article.title || "Reader mode");
+    overlay.style.cssText = `background:${theme.background};color:${theme.text};font-family:${font.css};font-size:${style.size}%;letter-spacing:${style.letterSpacing}em;word-spacing:${style.wordSpacing}em;line-height:${style.lineHeight};`;
+    const inner = document.createElement("article");
+    inner.id = "readease-reader-inner";
+    const bar = document.createElement("div");
+    bar.id = "readease-reader-bar";
+    const heading = document.createElement("h1");
+    heading.textContent = article.title || "Reader mode";
+    const closeBtn = document.createElement("button");
+    closeBtn.id = "readease-reader-close";
+    closeBtn.type = "button";
+    closeBtn.textContent = "Close";
+    closeBtn.addEventListener("click", closeReader);
+    bar.append(heading, closeBtn);
+    inner.append(bar, sanitizeFragment(article.content));
+    overlay.appendChild(inner);
+    document.body.appendChild(overlay);
+    closeBtn.focus();
+  }
+
+  function isEditable(el) {
+    return el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") return closeReader();
+    if (!event.altKey || event.ctrlKey || event.metaKey || isEditable(event.target)) return;
+    const key = event.key.toLowerCase();
+    if (key === "r" && currentSettings)
+      settings.saveSettings({ ...currentSettings, ruler: !currentSettings.ruler });
+    if (key === "f" && currentSettings)
+      settings.saveSettings({ ...currentSettings, focus: !currentSettings.focus });
+    if (key === "m") toggleReader();
+  });
+
+  // Docs: https://developer.chrome.com/docs/extensions/reference/api/runtime#event-onMessage
+  root.chrome.runtime.onMessage.addListener((message) => {
+    if (message?.type === constants.MESSAGES.TOGGLE_READER) toggleReader();
+  });
 
   // Docs: https://developer.chrome.com/docs/extensions/reference/api/storage#event-onChanged
   root.chrome.storage.onChanged.addListener((changes, areaName) => {
     if (areaName !== "sync" || !changes[constants.STORAGE_KEY]) return;
-    applyStyle(settings.migrateSettings(changes[constants.STORAGE_KEY].newValue));
+    applyState(settings.migrateSettings(changes[constants.STORAGE_KEY].newValue));
   });
 
   settings.loadSettings().then((loaded) => {
-    applyStyle(loaded);
-    watchDomChanges();
+    applyState(loaded);
+    // Docs: https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver
+    const observer = new MutationObserver(() => {
+      if (!currentSettings?.enabled) return;
+      root.clearTimeout(observerTimer);
+      observerTimer = root.setTimeout(() => applyState(currentSettings), 200);
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
   });
 })(globalThis);

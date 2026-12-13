@@ -66,6 +66,21 @@ body {
   cursor: pointer;
 }
 
+.aids-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.link-btn {
+  border-color: var(--color-border);
+}
+
+.status-text {
+  margin: 0;
+  font-size: var(--font-size-14);
+}
+
 select,
 input[type="range"],
 button {
@@ -81,6 +96,7 @@ button {
   background-color: var(--color-background);
   color: var(--color-text);
   border: 1px solid var(--color-border);
+  cursor: pointer;
 }
 
 input[type="checkbox"] {

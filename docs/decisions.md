@@ -22,3 +22,7 @@ We bundled Regular (`400`) and Bold (`700`) `.woff2` files from each font's offi
 - **OpenDyslexic:** `https://raw.githubusercontent.com/antijingoist/opendyslexic/main/compiled/OpenDyslexic-Regular.woff2` and `OpenDyslexic-Bold.woff2` (OFL-1.1).
 
 We added a minimal `apps/extension/package.json` (with `"type": "module"` and `"test": "node --test tests/*.test.js"`, zero runtime dependencies) so `npm test` runs extension unit tests in CI, and a minimal `options/options.html` page so `manifest.json`'s `options_page` resolves cleanly until full profile controls are built in Week 2. We generated simple geometric 16, 32, 48, and 128 px PNG icons using `#1F5FBF` and `#FAF6EC` from `tokens.css`.
+
+### 2026-12-13 — Week 2 Mozilla Readability.js and Reader Mode Location
+
+We downloaded `apps/extension/lib/Readability.js` from `https://raw.githubusercontent.com/mozilla/readability/main/Readability.js` (`@mozilla/readability` version `0.6.0`, Apache-2.0 License). To keep the repository layout identical to `PROJECT_SPEC.md` without adding an extra file, Reader mode lives directly inside `apps/extension/content/content.js`.

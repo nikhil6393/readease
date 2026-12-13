@@ -18,6 +18,38 @@
       </header>
 
       <div class="row">
+        <div class="label-row">
+          <label class="label" for="activeProfile">Profile</label>
+          <button id="openOptions" type="button" class="link-btn">Manage</button>
+        </div>
+        <select id="activeProfile" aria-label="Profile"></select>
+        <label class="toggle" for="siteOverride">
+          <input
+            id="siteOverride"
+            type="checkbox"
+            aria-label="Use different settings on this site"
+          />
+          <span id="siteOverride-label">Use different settings on this site</span>
+        </label>
+      </div>
+
+      <div class="row">
+        <span class="label" id="aids-label">Reading aids</span>
+        <div class="aids-grid" role="group" aria-labelledby="aids-label">
+          <label class="toggle" for="ruler">
+            <input id="ruler" type="checkbox" aria-label="Reading ruler" />
+            <span>Reading ruler (Alt+R)</span>
+          </label>
+          <label class="toggle" for="focus">
+            <input id="focus" type="checkbox" aria-label="Focus mode" />
+            <span>Focus mode (Alt+F)</span>
+          </label>
+        </div>
+        <button id="readerMode" type="button">Reader mode (Alt+M)</button>
+        <p id="popup-status" class="status-text" role="status" hidden></p>
+      </div>
+
+      <div class="row">
         <label class="label" for="font">Font</label>
         <select id="font" aria-label="Font">
           <option value="default">Default</option>
@@ -102,7 +134,7 @@
       </div>
 
       <footer class="row row-footer">
-        <button id="reset" type="button" class="reset-btn">Reset</button>
+        <button id="reset" type="button">Reset</button>
       </footer>
     </main>
     <script type="module" src="popup.js"></script>

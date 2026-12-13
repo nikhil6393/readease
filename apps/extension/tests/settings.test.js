@@ -6,53 +6,78 @@ import "../shared/settings.js";
 
 const { defaults, settings } = globalThis.ReadEase;
 
-test("default settings match Week 1 specification", () => {
-  assert.deepEqual(defaults.SETTINGS, {
+test("default settings match Week 2 specification", () => {
+  assert.equal(defaults.SETTINGS.version, 2);
+  assert.equal(defaults.SETTINGS.activeProfile, "Everyday");
+  assert.equal(defaults.SETTINGS.profiles.length, 2);
+  assert.equal(defaults.SETTINGS.profiles[1].name, "Night reading");
+  assert.equal(defaults.SETTINGS.profiles[1].theme, "dark");
+});
+
+test("migrateSettings upgrades Week 1 flat settings into Everyday profile", () => {
+  const migrated = settings.migrateSettings({
     version: 1,
-    enabled: true,
-    font: "lexend",
-    size: 120,
-    letterSpacing: 0.05,
-    wordSpacing: 0.15,
-    lineHeight: 1.7,
-    theme: "cream",
+    enabled: false,
+    font: "opendyslexic",
+    size: 150,
+    letterSpacing: 0.1,
+    wordSpacing: 0.25,
+    lineHeight: 2.0,
+    theme: "pastelBlue",
     customBg: "#FAF6EC",
     customText: "#1A1A1A",
   });
+
+  assert.equal(migrated.version, 2);
+  assert.equal(migrated.enabled, false);
+  assert.equal(migrated.activeProfile, "Everyday");
+  assert.equal(migrated.profiles[0].font, "opendyslexic");
+  assert.equal(migrated.profiles[0].size, 150);
+  assert.equal(migrated.profiles[0].theme, "pastelBlue");
+  assert.equal(migrated.profiles[1].name, "Night reading");
 });
 
-test("migrateSettings fills missing values and clamps out-of-range fields", () => {
+test("migrateSettings deduplicates profiles and cleans siteOverrides", () => {
   const migrated = settings.migrateSettings({
-    enabled: false,
-    font: "unknown",
-    size: 999,
-    letterSpacing: -1,
-    wordSpacing: 0.3,
-    lineHeight: "bad",
-    theme: "dark",
-    customBg: "red",
-    customText: "#123456",
+    activeProfile: "Missing",
+    profiles: [
+      { name: "Work", font: "atkinson", size: 999 },
+      { name: "Work", font: "lexend" },
+      { name: "   " },
+    ],
+    siteOverrides: {
+      "EN.WIKIPEDIA.ORG": { theme: "dark", size: 140 },
+      "": { theme: "cream" },
+    },
   });
 
-  assert.deepEqual(migrated, {
-    version: 1,
-    enabled: false,
-    font: "lexend",
-    size: 200,
-    letterSpacing: 0,
-    wordSpacing: 0.3,
-    lineHeight: 1.7,
-    theme: "dark",
-    customBg: "#FAF6EC",
-    customText: "#123456",
+  assert.equal(migrated.activeProfile, "Work");
+  assert.equal(migrated.profiles.length, 1);
+  assert.equal(migrated.profiles[0].size, 200);
+  assert.equal(migrated.siteOverrides["en.wikipedia.org"].theme, "dark");
+  assert.equal(Object.keys(migrated.siteOverrides).length, 1);
+});
+
+test("resolveForHost returns site override when present and active profile otherwise", () => {
+  const state = settings.migrateSettings({
+    activeProfile: "Night reading",
+    siteOverrides: {
+      "github.com": { font: "atkinson", theme: "pastelYellow" },
+    },
   });
+
+  const onGithub = settings.resolveForHost(state, "GitHub.com");
+  assert.equal(onGithub.isSiteOverride, true);
+  assert.equal(onGithub.style.font, "atkinson");
+  assert.equal(onGithub.style.theme, "pastelYellow");
+
+  const onWiki = settings.resolveForHost(state, "en.wikipedia.org");
+  assert.equal(onWiki.isSiteOverride, false);
+  assert.equal(onWiki.profileName, "Night reading");
+  assert.equal(onWiki.style.theme, "dark");
 });
 
-test("migrateSettings returns defaults for null input", () => {
-  assert.deepEqual(settings.migrateSettings(null), defaults.SETTINGS);
-});
-
-test("loadSettings and saveSettings read and write through the storage area", async () => {
+test("loadSettings and saveSettings persist Week 2 profiles and overrides", async () => {
   const store = {};
   const fakeSync = {
     async get(key) {
@@ -63,14 +88,9 @@ test("loadSettings and saveSettings read and write through the storage area", as
     },
   };
 
-  const initial = await settings.loadSettings(fakeSync);
-  assert.deepEqual(initial, defaults.SETTINGS);
-
-  const saved = await settings.saveSettings({ font: "opendyslexic", size: 150 }, fakeSync);
-  assert.equal(saved.font, "opendyslexic");
-  assert.equal(saved.size, 150);
-
+  const next = { ...defaults.SETTINGS, ruler: true, focus: true };
+  await settings.saveSettings(next, fakeSync);
   const reloaded = await settings.loadSettings(fakeSync);
-  assert.equal(reloaded.font, "opendyslexic");
-  assert.equal(reloaded.size, 150);
+  assert.equal(reloaded.ruler, true);
+  assert.equal(reloaded.focus, true);
 });

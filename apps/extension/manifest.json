@@ -31,10 +31,13 @@
       "run_at": "document_idle",
       "css": ["content/content.css"],
       "js": [
+        "lib/Readability.js",
         "shared/constants.js",
         "shared/defaults.js",
         "shared/settings.js",
         "shared/messages.js",
+        "content/ruler.js",
+        "content/focus.js",
         "content/content.js"
       ]
     }

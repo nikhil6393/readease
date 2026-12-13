@@ -4,8 +4,11 @@
 
   ReadEase.constants = Object.freeze({
     STORAGE_KEY: "readeaseSettings",
-    SETTINGS_VERSION: 1,
+    SETTINGS_VERSION: 2,
     STYLE_ELEMENT_ID: "readease-style",
+    MESSAGES: Object.freeze({
+      TOGGLE_READER: "TOGGLE_READER",
+    }),
     FONTS: Object.freeze({
       default: { label: "Default", css: "inherit" },
       opendyslexic: { label: "OpenDyslexic", css: '"OpenDyslexic", system-ui, sans-serif' },
