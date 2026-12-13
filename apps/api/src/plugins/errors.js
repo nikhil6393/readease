@@ -1,8 +1,16 @@
+import { ZodError } from "zod";
+
 export class AppError extends Error {
   constructor(statusCode, code, message) {
     super(message);
     this.statusCode = statusCode;
     this.code = code;
+  }
+}
+
+export class UpstreamError extends AppError {
+  constructor(message = "Service is not available right now.") {
+    super(502, "UPSTREAM_UNAVAILABLE", message);
   }
 }
 
@@ -12,6 +20,10 @@ export async function registerErrorHandlers(app) {
   app.setErrorHandler((err, request, reply) => {
     if (err instanceof AppError) {
       return reply.status(err.statusCode).send({ error: { code: err.code, message: err.message } });
+    }
+    if (err instanceof ZodError) {
+      const message = err.issues.map((issue) => issue.message).join("; ");
+      return reply.status(400).send({ error: { code: "VALIDATION_ERROR", message } });
     }
     if (err.statusCode === 429) {
       return reply.status(429).send({

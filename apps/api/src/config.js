@@ -15,6 +15,7 @@ const envSchema = z.object({
         .map((item) => item.trim())
         .filter(Boolean)
     ),
+  RATE_LIMIT_MAX: z.coerce.number().int().min(1).max(1000).default(60),
 });
 
 // Validate environment configuration at startup with Zod.
@@ -33,5 +34,6 @@ export function loadConfig(env = process.env) {
     databaseSsl: parsed.data.DATABASE_SSL,
     jwtSecret: parsed.data.JWT_SECRET,
     allowedOrigins: parsed.data.ALLOWED_ORIGINS,
+    rateLimitMax: parsed.data.RATE_LIMIT_MAX,
   };
 }

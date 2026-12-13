@@ -1,0 +1,774 @@
+[
+  {
+    "_id": 2447,
+    "created": "2007-12-14T11:07:54.000Z",
+    "downloads": 0,
+    "tags": [
+      "education",
+      "educational task"
+    ],
+    "synsets": [
+      "00626756-v",
+      "05816802-n"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-07-01T15:24:54.987Z",
+    "schematic": false,
+    "keywords": [
+      {
+        "type": 2,
+        "meaning": "f. Action to read: spend too much time reading.",
+        "keyword": "reading",
+        "hasLocution": true,
+        "plural": "readings"
+      }
+    ],
+    "categories": [
+      "educational task"
+    ],
+    "violence": false,
+    "hair": false,
+    "skin": true,
+    "aac": false,
+    "aacColor": false
+  },
+  {
+    "_id": 7800,
+    "created": "2009-02-04T13:31:15.000Z",
+    "downloads": 0,
+    "tags": [
+      "communication",
+      "language",
+      "expression"
+    ],
+    "synsets": [
+      "07211342-n",
+      "00626756-v"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-06-03T14:44:34.439Z",
+    "schematic": true,
+    "keywords": [
+      {
+        "type": 5,
+        "meaning": "Ask what makes one person to another when you want to know what the other person is reading",
+        "keyword": "What are you reading?",
+        "hasLocution": true
+      }
+    ],
+    "desc": "",
+    "categories": [
+      "expression"
+    ],
+    "violence": false,
+    "hair": false,
+    "skin": false,
+    "aac": false,
+    "aacColor": false,
+    "score": 6.25
+  },
+  {
+    "_id": 30875,
+    "created": "2016-09-06T10:19:39.000Z",
+    "downloads": 0,
+    "tags": [
+      "communication",
+      "language",
+      "verb",
+      "religion",
+      "event",
+      "christianity"
+    ],
+    "synsets": [
+      "06466808-n",
+      "00628065-v"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-12-11T22:41:26.569Z",
+    "schematic": false,
+    "keywords": [
+      {
+        "type": 2,
+        "keyword": "reading of Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "type": 3,
+        "keyword": "read the Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "keyword": "read the gospel",
+        "type": 3,
+        "hasLocution": false
+      }
+    ],
+    "desc": "",
+    "categories": [
+      "verb",
+      "religious act",
+      "christianity"
+    ],
+    "violence": false,
+    "hair": true,
+    "skin": true,
+    "aac": false,
+    "aacColor": false,
+    "score": 6.25
+  },
+  {
+    "_id": 30878,
+    "created": "2016-09-06T10:19:40.000Z",
+    "downloads": 0,
+    "tags": [
+      "communication",
+      "language",
+      "verb",
+      "religion",
+      "event",
+      "christianity"
+    ],
+    "synsets": [
+      "06466808-n",
+      "00628065-v"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-12-11T22:40:20.852Z",
+    "schematic": false,
+    "keywords": [
+      {
+        "type": 2,
+        "keyword": "reading of Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "type": 3,
+        "keyword": "read the Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "keyword": "read the gospel",
+        "hasLocution": false,
+        "type": 3
+      }
+    ],
+    "desc": "",
+    "categories": [
+      "verb",
+      "religious act",
+      "christianity"
+    ],
+    "violence": false,
+    "hair": false,
+    "skin": true,
+    "aac": false,
+    "aacColor": false,
+    "score": 6.25
+  },
+  {
+    "_id": 30874,
+    "created": "2016-09-06T10:19:39.000Z",
+    "downloads": 0,
+    "tags": [
+      "communication",
+      "language",
+      "verb",
+      "religion",
+      "event",
+      "christianity"
+    ],
+    "synsets": [
+      "06466808-n",
+      "00628065-v"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-12-11T22:38:40.327Z",
+    "schematic": false,
+    "keywords": [
+      {
+        "type": 2,
+        "keyword": "reading of Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "type": 3,
+        "keyword": "read the Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "keyword": "read the gospel",
+        "hasLocution": false,
+        "type": 3
+      }
+    ],
+    "desc": "",
+    "categories": [
+      "verb",
+      "religious act",
+      "christianity"
+    ],
+    "violence": false,
+    "hair": true,
+    "skin": true,
+    "aac": false,
+    "aacColor": false,
+    "score": 6.25
+  },
+  {
+    "_id": 30879,
+    "created": "2016-09-06T10:19:40.000Z",
+    "downloads": 0,
+    "tags": [
+      "communication",
+      "language",
+      "verb",
+      "religion",
+      "christianity"
+    ],
+    "synsets": [
+      "06466808-n",
+      "00628065-v"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-12-11T22:41:03.550Z",
+    "schematic": false,
+    "keywords": [
+      {
+        "type": 2,
+        "keyword": "reading of Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "type": 3,
+        "keyword": "read the Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "keyword": "read the gospel",
+        "hasLocution": false,
+        "type": 3
+      }
+    ],
+    "desc": "",
+    "categories": [
+      "verb",
+      "christianity"
+    ],
+    "violence": false,
+    "hair": false,
+    "skin": true,
+    "aac": false,
+    "aacColor": false,
+    "score": 6.25
+  },
+  {
+    "_id": 30872,
+    "created": "2016-09-06T10:19:39.000Z",
+    "downloads": 0,
+    "tags": [
+      "communication",
+      "language",
+      "verb",
+      "religion",
+      "event",
+      "christianity"
+    ],
+    "synsets": [
+      "06466808-n",
+      "00628065-v"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-12-11T22:37:52.057Z",
+    "schematic": false,
+    "keywords": [
+      {
+        "type": 2,
+        "keyword": "reading of Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "type": 3,
+        "keyword": "read the Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "keyword": "read the gospel",
+        "hasLocution": false,
+        "type": 3
+      }
+    ],
+    "desc": "",
+    "categories": [
+      "verb",
+      "religious act",
+      "christianity"
+    ],
+    "violence": false,
+    "hair": true,
+    "skin": true,
+    "aac": false,
+    "aacColor": false,
+    "score": 6.25
+  },
+  {
+    "_id": 30877,
+    "created": "2016-09-06T10:19:40.000Z",
+    "downloads": 0,
+    "tags": [
+      "communication",
+      "language",
+      "verb",
+      "religion",
+      "christianity"
+    ],
+    "synsets": [
+      "06466808-n",
+      "00628065-v"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-12-11T22:42:21.271Z",
+    "schematic": false,
+    "keywords": [
+      {
+        "type": 2,
+        "keyword": "reading of Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "type": 3,
+        "keyword": "read the Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "keyword": "read the gospel",
+        "type": 3,
+        "hasLocution": false
+      }
+    ],
+    "desc": "",
+    "categories": [
+      "verb",
+      "christianity"
+    ],
+    "violence": false,
+    "hair": false,
+    "skin": true,
+    "aac": false,
+    "aacColor": false,
+    "score": 6.25
+  },
+  {
+    "_id": 30876,
+    "created": "2016-09-06T10:19:39.000Z",
+    "downloads": 0,
+    "tags": [
+      "communication",
+      "language",
+      "verb",
+      "religion",
+      "christianity"
+    ],
+    "synsets": [
+      "06466808-n",
+      "00628065-v"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-12-11T22:40:37.379Z",
+    "schematic": false,
+    "keywords": [
+      {
+        "type": 2,
+        "keyword": "reading of Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "type": 3,
+        "keyword": "read the Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "keyword": "read the gospel",
+        "hasLocution": false,
+        "type": 3
+      }
+    ],
+    "desc": "",
+    "categories": [
+      "verb",
+      "christianity"
+    ],
+    "violence": false,
+    "hair": false,
+    "skin": true,
+    "aac": false,
+    "aacColor": false,
+    "score": 6.25
+  },
+  {
+    "_id": 25686,
+    "created": "2011-08-24T18:37:23.000Z",
+    "downloads": 0,
+    "tags": [
+      "library science",
+      "communication",
+      "signaling system"
+    ],
+    "synsets": [
+      "04065208-n",
+      "04352279-n"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-11-21T11:39:39.715Z",
+    "schematic": true,
+    "keywords": [
+      {
+        "type": 2,
+        "keyword": "study and reading room",
+        "hasLocution": false,
+        "plural": "study and reading rooms"
+      },
+      {
+        "type": 2,
+        "keyword": "study and reading hall",
+        "hasLocution": false,
+        "plural": "study and reading halls"
+      }
+    ],
+    "desc": "",
+    "categories": [
+      "library science",
+      "signaling system"
+    ],
+    "violence": false,
+    "hair": false,
+    "skin": true,
+    "aac": false,
+    "aacColor": false,
+    "score": 12.5
+  },
+  {
+    "_id": 6645,
+    "created": "2008-12-02T13:28:39.000Z",
+    "downloads": 0,
+    "tags": [
+      "education",
+      "educational space",
+      "library science"
+    ],
+    "synsets": [
+      "04065208-n"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-12-26T10:11:17.965Z",
+    "schematic": false,
+    "keywords": [
+      {
+        "type": 2,
+        "meaning": "m. space within a room or conditioning class for reading",
+        "keyword": "reading corner",
+        "hasLocution": true,
+        "plural": "reading corners"
+      },
+      {
+        "keyword": "reading room",
+        "type": 2,
+        "plural": "reading rooms",
+        "hasLocution": false
+      }
+    ],
+    "desc": "",
+    "categories": [
+      "educational space",
+      "library science"
+    ],
+    "violence": false,
+    "hair": true,
+    "skin": true,
+    "aac": false,
+    "aacColor": false,
+    "score": 15
+  },
+  {
+    "_id": 25684,
+    "created": "2011-08-24T18:34:44.000Z",
+    "downloads": 0,
+    "tags": [
+      "library science",
+      "communication",
+      "signaling system"
+    ],
+    "synsets": [
+      "04065208-n"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-11-21T17:27:29.233Z",
+    "schematic": true,
+    "keywords": [
+      {
+        "type": 2,
+        "keyword": "reading room",
+        "hasLocution": false,
+        "plural": "reading rooms"
+      },
+      {
+        "keyword": "reading hall",
+        "hasLocution": false,
+        "type": 2,
+        "plural": "reading halls"
+      }
+    ],
+    "desc": "",
+    "categories": [
+      "library science",
+      "signaling system"
+    ],
+    "violence": false,
+    "hair": false,
+    "skin": true,
+    "aac": false,
+    "aacColor": false,
+    "score": 15
+  },
+  {
+    "_id": 39762,
+    "schematic": true,
+    "sex": false,
+    "violence": false,
+    "aac": false,
+    "aacColor": false,
+    "skin": true,
+    "hair": false,
+    "downloads": 0,
+    "categories": [
+      "literature"
+    ],
+    "synsets": [],
+    "tags": [
+      "literature"
+    ],
+    "keywords": [
+      {
+        "keyword": "shared reading",
+        "type": 2,
+        "hasLocution": false
+      }
+    ],
+    "created": "2025-11-19T17:20:25.455Z",
+    "lastUpdated": "2025-11-20T09:52:31.586Z",
+    "score": 7.5
+  },
+  {
+    "_id": 23394,
+    "created": "2010-12-04T13:13:58.000Z",
+    "downloads": 0,
+    "tags": [
+      "literature",
+      "library science"
+    ],
+    "synsets": [
+      "00752852-a"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-12-27T13:06:23.019Z",
+    "schematic": true,
+    "keywords": [
+      {
+        "meaning": "f. books, documents, websites, etc. prepared with special care to be read and understood by people with reading difficulties.",
+        "type": 2,
+        "keyword": "easy reading",
+        "hasLocution": false
+      }
+    ],
+    "desc": "",
+    "categories": [
+      "literature",
+      "library science"
+    ],
+    "violence": false,
+    "hair": false,
+    "skin": true,
+    "aac": false,
+    "aacColor": false,
+    "score": 7.5
+  },
+  {
+    "_id": 27873,
+    "created": "2013-02-20T13:51:32.000Z",
+    "downloads": 0,
+    "tags": [],
+    "synsets": [
+      "10285087-n",
+      "00884232-n",
+      "00629632-v"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-12-07T16:10:48.197Z",
+    "schematic": true,
+    "keywords": [
+      {
+        "type": 2,
+        "keyword": "lip reading",
+        "hasLocution": false
+      },
+      {
+        "type": 2,
+        "keyword": "lipreading",
+        "hasLocution": false
+      },
+      {
+        "type": 3,
+        "keyword": "lipread",
+        "hasLocution": false
+      },
+      {
+        "type": 3,
+        "keyword": "speech-read",
+        "hasLocution": false
+      }
+    ],
+    "desc": "",
+    "categories": [],
+    "violence": false,
+    "hair": false,
+    "skin": true,
+    "aac": false,
+    "aacColor": false,
+    "score": 7.5
+  },
+  {
+    "_id": 7103,
+    "created": "2009-01-14T13:59:34.000Z",
+    "downloads": 0,
+    "tags": [
+      "object",
+      "appliance",
+      "light fixture",
+      "home"
+    ],
+    "synsets": [
+      "03641940-n",
+      "03641539-n",
+      "04065093-n"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-06-02T14:16:25.962Z",
+    "schematic": false,
+    "keywords": [
+      {
+        "type": 2,
+        "meaning": "m. Table lamp with a flexible arm that can concentrate light in a given space.",
+        "keyword": "reading light",
+        "hasLocution": true,
+        "plural": "reading lights"
+      },
+      {
+        "keyword": "desk lamp",
+        "hasLocution": false,
+        "plural": "desk lamps",
+        "type": 2
+      }
+    ],
+    "desc": "",
+    "categories": [
+      "light fixture"
+    ],
+    "violence": false,
+    "hair": false,
+    "skin": false,
+    "aac": false,
+    "aacColor": false,
+    "score": 7.5
+  },
+  {
+    "_id": 22789,
+    "created": "2010-11-12T13:42:46.000Z",
+    "downloads": 0,
+    "tags": [
+      "education",
+      "educational task"
+    ],
+    "synsets": [
+      "05646331-n"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-06-25T17:59:05.149Z",
+    "schematic": true,
+    "keywords": [
+      {
+        "meaning": "f. Ability to read and write.",
+        "type": 2,
+        "keyword": "literacy",
+        "hasLocution": false
+      },
+      {
+        "keyword": "reading and writing",
+        "hasLocution": false,
+        "type": 2
+      },
+      {
+        "keyword": "literary skills",
+        "type": 2,
+        "hasLocution": false
+      }
+    ],
+    "desc": "",
+    "categories": [
+      "educational task"
+    ],
+    "violence": false,
+    "hair": false,
+    "skin": true,
+    "aac": false,
+    "aacColor": false,
+    "score": 6.666666666666666
+  },
+  {
+    "_id": 30873,
+    "created": "2016-09-06T10:19:39.000Z",
+    "downloads": 0,
+    "tags": [
+      "communication",
+      "language",
+      "verb",
+      "religion",
+      "event",
+      "christianity"
+    ],
+    "synsets": [
+      "06466808-n",
+      "00628065-v"
+    ],
+    "sex": false,
+    "lastUpdated": "2020-12-11T22:38:09.618Z",
+    "schematic": false,
+    "keywords": [
+      {
+        "type": 2,
+        "keyword": "reading of Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "type": 3,
+        "keyword": "read the Holy Gospel",
+        "hasLocution": false
+      },
+      {
+        "keyword": "read the gospel",
+        "hasLocution": false,
+        "type": 3
+      }
+    ],
+    "desc": "",
+    "categories": [
+      "verb",
+      "religious act",
+      "christianity"
+    ],
+    "violence": false,
+    "hair": true,
+    "skin": true,
+    "aac": false,
+    "aacColor": false,
+    "score": 6.25
+  }
+]

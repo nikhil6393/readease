@@ -31,3 +31,7 @@ We downloaded `apps/extension/lib/Readability.js` from `https://raw.githubuserco
 ### 2026-12-13 — Week 3 Health Route and Deployment Docs
 
 We placed the `GET /v1/health` route in `apps/api/src/routes/health.js` and wrote Render/Neon setup instructions in `docs/deployment.md` as requested in Week 3. We also installed all eight `PROJECT_SPEC.md` API dependencies in `apps/api/package.json` (`fastify`, `zod`, `pg`, `argon2`, `@fastify/helmet`, `@fastify/cors`, `@fastify/rate-limit`, `jsonwebtoken`) so Render's `npm ci` and CI build validate the full dependency tree from Week 3 onward.
+
+### 2026-12-13 — Week 4 Datamuse Syllables, Shared HTTP Helper, and Contracts
+
+From the real saved response in `docs/api-samples/datamuse-sf.json`, Datamuse (`?sp=reading&md=sf`) returns `numSyllables` as an integer count (`2`) and frequency tags (`"f:91.064097"`), without syllable-split parts. We therefore map Datamuse metadata to `{ count, parts: [] }` rather than guessing hyphenated parts. We also extracted the 6-second `AbortController` fetch helper into `apps/api/src/services/http.js` to avoid duplicating timeout and error-wrapping logic across all six service modules, and placed shared route constants and Zod schemas in `packages/contracts/index.js`.

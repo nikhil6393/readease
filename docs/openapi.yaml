@@ -7,27 +7,101 @@ paths:
   /v1/health:
     get:
       summary: Health check
-      description: Checks API availability and PostgreSQL connectivity.
       responses:
         "200":
           description: Service and database are up
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  status:
-                    type: string
-                    example: ok
-                  database:
-                    type: string
-                    example: up
         "503":
           description: Database unavailable
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /v1/words/{word}:
+    get:
+      summary: Look up a word card
+      parameters:
+        - name: word
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^[A-Za-z'-]{1,40}$"
+      responses:
+        "200":
+          description: Word card data (missing parts are null and listed in missing)
+        "400":
+          description: Invalid word
+        "404":
+          description: Word not found
+        "429":
+          description: Rate limited
+  /v1/summary/{title}:
+    get:
+      summary: Fetch a Simple Wikipedia summary
+      parameters:
+        - name: title
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+      responses:
+        "200":
+          description: Short summary and optional thumbnail
+        "404":
+          description: Summary not found
+        "502":
+          description: Upstream unavailable
+  /v1/writing/check:
+    post:
+      summary: Check spelling and grammar in text (never cached)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              additionalProperties: false
+              properties:
+                text:
+                  type: string
+                  minLength: 1
+                  maxLength: 2000
+      responses:
+        "200":
+          description: List of matches
+        "400":
+          description: Validation error
+        "502":
+          description: Upstream unavailable
+  /v1/translate:
+    post:
+      summary: Translate text from English
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text, target]
+              additionalProperties: false
+              properties:
+                text:
+                  type: string
+                  minLength: 1
+                  maxLength: 500
+                target:
+                  type: string
+                  enum: [hi, es, fr, de, ar]
+      responses:
+        "200":
+          description: Translated text
+        "400":
+          description: Validation error
+        "502":
+          description: Upstream unavailable
 components:
   schemas:
     ErrorResponse:

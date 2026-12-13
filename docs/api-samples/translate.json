@@ -1,0 +1,65 @@
+{
+  "responseData": {
+    "translatedText": "पढ़ रहा है",
+    "match": 1
+  },
+  "quotaFinished": false,
+  "mtLangSupported": null,
+  "responseDetails": "",
+  "responseStatus": 200,
+  "responderId": null,
+  "exception_code": null,
+  "matches": [
+    {
+      "id": "427832751",
+      "segment": "reading",
+      "translation": "पढ़ रहा है",
+      "source": "en-GB",
+      "target": "hi-IN",
+      "quality": "74",
+      "reference": null,
+      "usage-count": 2,
+      "subject": "All",
+      "created-by": "MateCat",
+      "last-updated-by": "MateCat",
+      "create-date": "2019-07-31 07:49:38",
+      "last-update-date": "2019-07-31 07:49:38",
+      "match": 1,
+      "penalty": 0
+    },
+    {
+      "id": "445192968",
+      "segment": "Reading",
+      "translation": "रीडिंग",
+      "source": "en-GB",
+      "target": "hi-IN",
+      "quality": "74",
+      "reference": null,
+      "usage-count": 2,
+      "subject": "All",
+      "created-by": "MateCat",
+      "last-updated-by": "MateCat",
+      "create-date": "2022-10-22 09:46:55",
+      "last-update-date": "2022-10-22 09:46:55",
+      "match": 0.98,
+      "penalty": 0
+    },
+    {
+      "id": "432297177",
+      "segment": "Reading ",
+      "translation": "पढ़ना ",
+      "source": "en-GB",
+      "target": "hi-IN",
+      "quality": "74",
+      "reference": null,
+      "usage-count": 2,
+      "subject": "All",
+      "created-by": "MateCat",
+      "last-updated-by": "MateCat",
+      "create-date": "2020-12-30 10:48:44",
+      "last-update-date": "2020-12-30 10:48:44",
+      "match": 0.98,
+      "penalty": 0
+    }
+  ]
+}

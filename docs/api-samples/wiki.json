@@ -1,0 +1,49 @@
+{
+  "type": "standard",
+  "title": "Reading",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Reading</span></span>",
+  "namespace": {
+    "id": 0,
+    "text": ""
+  },
+  "wikibase_item": "Q199657",
+  "titles": {
+    "canonical": "Reading",
+    "normalized": "Reading",
+    "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Reading</span></span>"
+  },
+  "pageid": 652,
+  "thumbnail": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Fritz_von_Uhde_-_Das_Bilderbuch_I_%281889%29.jpg/330px-Fritz_von_Uhde_-_Das_Bilderbuch_I_%281889%29.jpg?utm_source=simple.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "width": 330,
+    "height": 406
+  },
+  "originalimage": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/2/26/Fritz_von_Uhde_-_Das_Bilderbuch_I_%281889%29.jpg?utm_source=simple.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "width": 900,
+    "height": 1107
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "10882716",
+  "tid": "b14f740f-6454-11f1-95bb-1905fe62b0e8",
+  "timestamp": "2026-06-09T22:43:54Z",
+  "description": "cognitive process of decoding symbols to derive meaning; a form of language processing",
+  "description_source": "central",
+  "content_urls": {
+    "desktop": {
+      "page": "https://simple.wikipedia.org/wiki/Reading",
+      "revisions": "https://simple.wikipedia.org/wiki/Reading?action=history",
+      "edit": "https://simple.wikipedia.org/wiki/Reading?action=edit",
+      "talk": "https://simple.wikipedia.org/wiki/Talk:Reading"
+    },
+    "mobile": {
+      "page": "https://simple.wikipedia.org/wiki/Reading",
+      "revisions": "https://simple.wikipedia.org/wiki/Special:History/Reading",
+      "edit": "https://simple.wikipedia.org/wiki/Reading?action=edit",
+      "talk": "https://simple.wikipedia.org/wiki/Talk:Reading"
+    }
+  },
+  "extract": "Reading is understanding writing in a language. Fundamentally, reading is the way people look at certain marks and know what they mean.",
+  "extract_html": "<p><b>Reading</b> is understanding writing in a language. Fundamentally, reading is the way people look at certain marks and know what they mean.</p>"
+}

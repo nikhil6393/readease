@@ -5,6 +5,25 @@ import rateLimit from "@fastify/rate-limit";
 import { createPool } from "./db/pool.js";
 import { registerErrorHandlers } from "./plugins/errors.js";
 import { healthRoutes } from "./routes/health.js";
+import { wordsRoutes } from "./routes/words.js";
+import { writingRoutes } from "./routes/writing.js";
+import { createCache } from "./services/cache.js";
+import { lookupWord } from "./services/dictionary.js";
+import { getSynonyms, getWordMeta } from "./services/datamuse.js";
+import { getSimpleSummary } from "./services/wiki.js";
+import { getPictogram } from "./services/arasaac.js";
+import { checkText } from "./services/languagetool.js";
+import { translateText } from "./services/translate.js";
+
+const DEFAULT_SERVICES = {
+  lookupWord,
+  getSynonyms,
+  getWordMeta,
+  getSimpleSummary,
+  getPictogram,
+  checkText,
+  translateText,
+};
 
 // Build the configured Fastify application instance for server or tests.
 export async function buildApp(config, deps = {}) {
@@ -19,12 +38,21 @@ export async function buildApp(config, deps = {}) {
 
   const app = Fastify({ logger });
   const pool = deps.pool || createPool(config, app.log);
+  const cache = deps.cache || createCache(pool);
+  const services = { ...DEFAULT_SERVICES, ...(deps.services || {}) };
 
   await app.register(helmet);
   await app.register(cors, { origin: config.allowedOrigins });
-  await app.register(rateLimit, { max: 120, timeWindow: "1 minute" });
+  // Docs: https://github.com/fastify/fastify-rate-limit
+  await app.register(rateLimit, {
+    max: config.rateLimitMax ?? 60,
+    timeWindow: "1 minute",
+    addHeaders: { "retry-after": true },
+  });
   await registerErrorHandlers(app);
   await app.register(healthRoutes, { pool });
+  await app.register(wordsRoutes, { cache, services });
+  await app.register(writingRoutes, { cache, services });
 
   if (!deps.pool) {
     app.addHook("onClose", async () => {
