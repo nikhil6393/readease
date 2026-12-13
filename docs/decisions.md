@@ -47,3 +47,7 @@ We placed the `IntersectionObserver` hard-word scanner in `apps/extension/conten
 ### 2026-12-13 — Week 7 Web Dashboard Token Storage Trade-off and Layout Styles
 
 Because the deployed dashboard (`vercel.app`) and API (`onrender.com`) live on separate domains, cross-site `httpOnly` cookies are blocked by default in modern browsers. We keep the short-lived (15-minute) access token strictly in JavaScript memory and store the rotating refresh token in `localStorage` (`apps/web/src/api/client.js`). Trade-off: `localStorage` is readable by scripts on the page if an XSS bug occurs, so we mitigate risk with zero third-party scripts, React's escaped rendering, `@fastify/helmet` headers, and refresh token reuse revocation on the backend. We kept `apps/web/src/styles/tokens.css` identical to `apps/extension/shared/tokens.css`, placed dashboard layout CSS in `apps/web/src/styles/app.css`, and placed Playwright config/tests under `apps/web/tests/e2e/`.
+
+### 2026-12-13 — Week 8 Vercel SPA Rewrite and Extension Permissions
+
+We added `apps/web/vercel.json` with a catch-all rewrite to `/index.html` so React Router paths (`/profiles`, `/words`, `/account`) work on browser refresh when `apps/web` is deployed on Vercel. In `apps/extension/manifest.json`, we removed the unused `"scripting"` permission discovered during the security pass so only actively used permissions (`storage`, `activeTab`, `contextMenus`) remain.
