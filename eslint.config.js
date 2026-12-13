@@ -78,4 +78,19 @@ export default [
       },
     },
   },
+  {
+    files: ["apps/web/**/*.{js,jsx}"],
+    languageOptions: {
+      globals: {
+        window: "readonly",
+        document: "readonly",
+        localStorage: "readonly",
+        fetch: "readonly",
+        Response: "readonly",
+        Blob: "readonly",
+        URL: "readonly",
+        process: "readonly",
+      },
+    },
+  },
 ];

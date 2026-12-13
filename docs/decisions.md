@@ -43,3 +43,7 @@ Because the extension has no build step, its API URL lives in `API_BASE_URL` ins
 ### 2026-12-13 — Week 6 Hard-Word Highlighting Module
 
 We placed the `IntersectionObserver` hard-word scanner in `apps/extension/content/hardwords.js` (loaded after `content/wordcard.js` in `manifest.json`) so both `wordcard.js` and `hardwords.js` stay single-purpose and under 200 lines.
+
+### 2026-12-13 — Week 7 Web Dashboard Token Storage Trade-off and Layout Styles
+
+Because the deployed dashboard (`vercel.app`) and API (`onrender.com`) live on separate domains, cross-site `httpOnly` cookies are blocked by default in modern browsers. We keep the short-lived (15-minute) access token strictly in JavaScript memory and store the rotating refresh token in `localStorage` (`apps/web/src/api/client.js`). Trade-off: `localStorage` is readable by scripts on the page if an XSS bug occurs, so we mitigate risk with zero third-party scripts, React's escaped rendering, `@fastify/helmet` headers, and refresh token reuse revocation on the backend. We kept `apps/web/src/styles/tokens.css` identical to `apps/extension/shared/tokens.css`, placed dashboard layout CSS in `apps/web/src/styles/app.css`, and placed Playwright config/tests under `apps/web/tests/e2e/`.

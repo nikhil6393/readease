@@ -30,3 +30,34 @@ jobs:
         env:
           DATABASE_URL_TEST: ${{ secrets.DATABASE_URL_TEST }}
         run: npm test
+
+      - name: Build web dashboard
+        env:
+          VITE_API_URL: https://your-api.onrender.com
+        run: npm run build -w apps/web
+
+  e2e:
+    needs: lint-and-test
+    if: ${{ vars.PLAYWRIGHT_BASE_URL != '' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run end-to-end test
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ vars.PLAYWRIGHT_BASE_URL }}
+        run: npm run test:e2e
