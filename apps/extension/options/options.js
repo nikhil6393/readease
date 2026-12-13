@@ -3,6 +3,7 @@ import "../shared/defaults.js";
 import "../shared/settings.js";
 import "../shared/messages.js";
 import { bindAuthEvents, refreshAuthStatus } from "./auth.js";
+import { bindStudyEvents } from "./study.js";
 
 const { defaults, settings } = globalThis.ReadEase;
 const styleFields = [
@@ -177,9 +178,16 @@ Promise.all([settings.loadSettings(), refreshAuthStatus()]).then(([loaded]) => {
   selectedName = loaded.activeProfile;
   renderAll();
   bindProfileEvents();
+  const syncStudyUi = bindStudyEvents(
+    () => current,
+    (saved) => {
+      current = saved;
+    }
+  );
   bindAuthEvents(async () => {
     current = await settings.loadSettings();
     selectedName = current.activeProfile;
+    syncStudyUi(current.studyConsent);
     renderAll();
   });
 });

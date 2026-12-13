@@ -21,6 +21,8 @@
       WORDLIST_BY_ID: "/v1/wordlist/:id",
       ACCOUNT_EXPORT: "/v1/account/export",
       ACCOUNT_DELETE: "/v1/account",
+      STUDY_CONSENT: "/v1/study/consent",
+      STUDY_RATINGS: "/v1/study/ratings",
       WORD: "/v1/words/:word",
       SUMMARY: "/v1/summary/:title",
       WRITING_CHECK: "/v1/writing/check",
@@ -41,6 +43,8 @@
       SAVE_WORD: "SAVE_WORD",
       OPEN_WORD_CARD: "OPEN_WORD_CARD",
       OPEN_SUMMARY_CARD: "OPEN_SUMMARY_CARD",
+      STUDY_CONSENT: "STUDY_CONSENT",
+      STUDY_RATING: "STUDY_RATING",
     }),
     LIMITS: Object.freeze({
       size: { min: 100, max: 200, step: 5 },

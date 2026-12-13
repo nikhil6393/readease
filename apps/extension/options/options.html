@@ -142,6 +142,33 @@
         </section>
 
         <section class="section">
+          <h2>Help the reading study</h2>
+          <p class="message">
+            Optional anonymous research study. When enabled and submitted, only your font, theme,
+            comfort score (1 to 5), reading duration, and a random anonymous id are sent. No account
+            id or page content is stored with ratings.
+          </p>
+          <label class="inline-row" for="study-consent">
+            <input id="study-consent" type="checkbox" aria-label="Join the reading study" />
+            <span>I consent to share anonymous reading comfort ratings</span>
+          </label>
+          <form id="study-form" class="fields" hidden>
+            <div class="field">
+              <label for="study-comfort">Comfort score (1 to 5)</label>
+              <input id="study-comfort" type="number" min="1" max="5" value="4" required />
+            </div>
+            <div class="field">
+              <label for="study-seconds">Reading time in seconds (1 to 3600)</label>
+              <input id="study-seconds" type="number" min="1" max="3600" value="60" required />
+            </div>
+            <div>
+              <button type="submit">Submit rating</button>
+            </div>
+          </form>
+          <p id="study-status" class="message" role="status" hidden></p>
+        </section>
+
+        <section class="section">
           <h2>Site overrides</h2>
           <p id="no-overrides" hidden>No site overrides saved.</p>
           <table id="overrides-table" class="table">

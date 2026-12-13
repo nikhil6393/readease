@@ -7,6 +7,7 @@ import { createAuthRepo } from "./db/auth-repo.js";
 import { createProfilesRepo } from "./db/profiles-repo.js";
 import { createWordlistRepo } from "./db/wordlist-repo.js";
 import { createAccountRepo } from "./db/account-repo.js";
+import { createStudyRepo } from "./db/study-repo.js";
 import { registerAuthDecorators } from "./plugins/auth.js";
 import { registerErrorHandlers } from "./plugins/errors.js";
 import { healthRoutes } from "./routes/health.js";
@@ -14,6 +15,7 @@ import { authRoutes } from "./routes/auth.js";
 import { profilesRoutes } from "./routes/profiles.js";
 import { wordlistRoutes } from "./routes/wordlist.js";
 import { accountRoutes } from "./routes/account.js";
+import { studyRoutes } from "./routes/study.js";
 import { wordsRoutes } from "./routes/words.js";
 import { writingRoutes } from "./routes/writing.js";
 import { createAuthService } from "./services/auth.js";
@@ -53,6 +55,7 @@ export async function buildApp(config, deps = {}) {
   const profilesRepo = deps.profilesRepo || createProfilesRepo(pool);
   const wordlistRepo = deps.wordlistRepo || createWordlistRepo(pool);
   const accountRepo = deps.accountRepo || createAccountRepo(pool);
+  const studyRepo = deps.studyRepo || createStudyRepo(pool);
   const authService = deps.authService || createAuthService(authRepo, config.jwtSecret);
   const services = { ...DEFAULT_SERVICES, ...(deps.services || {}) };
 
@@ -74,6 +77,7 @@ export async function buildApp(config, deps = {}) {
   await app.register(profilesRoutes, { profilesRepo });
   await app.register(wordlistRoutes, { wordlistRepo });
   await app.register(accountRoutes, { accountRepo });
+  await app.register(studyRoutes, { studyRepo });
   await app.register(wordsRoutes, { cache, services });
   await app.register(writingRoutes, { cache, services });
 

@@ -12,6 +12,8 @@ export const API_ROUTES = Object.freeze({
   WORDLIST_BY_ID: "/v1/wordlist/:id",
   ACCOUNT_EXPORT: "/v1/account/export",
   ACCOUNT_DELETE: "/v1/account",
+  STUDY_CONSENT: "/v1/study/consent",
+  STUDY_RATINGS: "/v1/study/ratings",
   WORD: "/v1/words/:word",
   SUMMARY: "/v1/summary/:title",
   WRITING_CHECK: "/v1/writing/check",
@@ -73,6 +75,21 @@ export const wordlistIdParamSchema = z.object({
 export const deleteAccountSchema = z
   .object({
     password: z.string().min(10).max(128),
+  })
+  .strict();
+
+export const studyConsentSchema = z
+  .object({
+    consent: z.boolean(),
+  })
+  .strict();
+
+export const studyRatingSchema = z
+  .object({
+    font: z.enum(["default", "opendyslexic", "lexend", "atkinson"]),
+    theme: z.enum(["cream", "pastelBlue", "pastelYellow", "dark", "custom"]),
+    comfortScore: z.number().int().min(1).max(5),
+    readingSeconds: z.number().int().min(1).max(3600),
   })
   .strict();
 

@@ -91,6 +91,16 @@ async function handleMessage(message) {
     return apiClient.request(routes.TRANSLATE, { method: "POST", body: JSON.stringify(payload) });
   if (type === M.SAVE_WORD)
     return apiClient.request(routes.WORDLIST, { method: "POST", body: JSON.stringify(payload) });
+  if (type === M.STUDY_CONSENT)
+    return apiClient.request(routes.STUDY_CONSENT, {
+      method: "POST",
+      body: JSON.stringify({ consent: Boolean(payload?.consent) }),
+    });
+  if (type === M.STUDY_RATING)
+    return apiClient.request(routes.STUDY_RATINGS, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
   return null;
 }
 

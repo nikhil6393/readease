@@ -27,6 +27,7 @@
       ruler: false,
       focus: false,
       hardWords: false,
+      studyConsent: false,
       voice: "",
       speed: 1,
       activeProfile: "Everyday",

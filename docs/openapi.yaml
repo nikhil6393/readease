@@ -123,6 +123,24 @@ paths:
           description: Account deleted
         "401":
           description: Incorrect password
+  /v1/study/consent:
+    post:
+      summary: Record or withdraw opt-in study consent
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Consent state updated
+  /v1/study/ratings:
+    post:
+      summary: Store one anonymous reading comfort rating (requires consent)
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Anonymous rating stored with no user reference
+        "403":
+          description: Consent required (CONSENT_REQUIRED)
   /v1/words/{word}:
     get:
       summary: Look up a word card
