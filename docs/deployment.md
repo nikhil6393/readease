@@ -5,9 +5,9 @@
 ## 1. Neon PostgreSQL Setup
 
 1. Create a free project in Neon with two branches:
-   - `main` — used by the deployed API on Render
+   - `production` (or `main`, depending on Neon project defaults) — used by the deployed API on Render
    - `test` — used by automated database tests in GitHub Actions
-2. On the **main** branch, open **Connection Details** and copy the **pooled** connection string (the hostname includes `-pooler` and ends with `?sslmode=require`).
+2. On the **production** (`main`) branch, open **Connection Details** and copy the **pooled** connection string (the hostname includes `-pooler` and ends with `?sslmode=require`).
 3. On the **test** branch, copy its connection string and add it in your GitHub repository under **Settings → Secrets and variables → Actions** as `DATABASE_URL_TEST`.
 
 ## 2. Render Web Service Setup (API)
