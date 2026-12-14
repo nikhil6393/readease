@@ -4,6 +4,7 @@
   const READER_ID = "readease-reader-overlay";
   const NOTICE_ID = "readease-notice";
   let currentSettings = null;
+  let bypassPage = false;
   let observerTimer = null;
   let noticeTimer = null;
 
@@ -57,20 +58,23 @@
   function applyState(active) {
     ensureFonts();
     currentSettings = active;
-    ruler.setEnabled(active.ruler);
-    focus.setEnabled(active.focus);
-    hardwords.setEnabled(active.hardWords);
-    tts.configure(active);
+    const view = bypassPage
+      ? { ...active, enabled: false, ruler: false, focus: false, hardWords: false }
+      : active;
+    ruler.setEnabled(view.ruler);
+    focus.setEnabled(view.focus);
+    hardwords.setEnabled(view.hardWords);
+    tts.configure(view);
     const existing = document.getElementById(constants.STYLE_ELEMENT_ID);
-    if (!active.enabled) {
+    if (!view.enabled) {
       if (existing) existing.remove();
       return;
     }
-    const { style } = settings.resolveForHost(active, root.location.hostname);
+    const { style } = settings.resolveForHost(view, root.location.hostname);
     const styleEl = existing || document.createElement("style");
     styleEl.id = constants.STYLE_ELEMENT_ID;
     if (!styleEl.isConnected) (document.head || document.documentElement).appendChild(styleEl);
-    const nextCss = buildCss(style, active.readableLayout);
+    const nextCss = buildCss(style, view.readableLayout);
     if (styleEl.textContent !== nextCss) styleEl.textContent = nextCss;
   }
 
@@ -152,6 +156,11 @@
       settings.saveSettings({ ...currentSettings, ruler: !currentSettings.ruler });
     if (key === "f" && currentSettings)
       settings.saveSettings({ ...currentSettings, focus: !currentSettings.focus });
+    if (key === "b" && currentSettings) {
+      bypassPage = !bypassPage;
+      applyState(currentSettings);
+      showNotice(bypassPage ? "Original page shown." : "ReadEase active.");
+    }
     if (key === "m") toggleReader();
   });
 
