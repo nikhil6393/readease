@@ -72,7 +72,6 @@
       const mark = document.createElement("mark");
       mark.className = MARK_CLASS;
       range.surroundContents(mark);
-      break;
     }
   }
 

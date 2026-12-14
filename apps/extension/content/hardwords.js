@@ -56,7 +56,7 @@
     const hardSet = new Set(
       words.filter((w) => typeof pageFreqCache.get(w) === "number" && pageFreqCache.get(w) < 1)
     );
-    if (hardSet.size) decorateParagraph(paragraph, hardSet);
+    if (enabled && hardSet.size) decorateParagraph(paragraph, hardSet);
   }
 
   function clearHardWords() {
