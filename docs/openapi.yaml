@@ -141,9 +141,23 @@ paths:
           description: Anonymous rating stored with no user reference
         "403":
           description: Consent required (CONSENT_REQUIRED)
+  /v1/study/export:
+    get:
+      summary: Export anonymous A/B study rows as JSON or CSV
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: format
+          in: query
+          schema:
+            type: string
+            enum: [json, csv]
+      responses:
+        "200":
+          description: Anonymous study rows (CSV when format=csv, JSON otherwise)
   /v1/words/{word}:
     get:
-      summary: Look up a word card
+      summary: Look up a word card (sets X-Cache HIT or MISS header)
       parameters:
         - name: word
           in: path
@@ -162,7 +176,7 @@ paths:
           description: Rate limited
   /v1/summary/{title}:
     get:
-      summary: Fetch a Simple Wikipedia summary
+      summary: Fetch a Simple Wikipedia summary (sets X-Cache HIT or MISS header)
       parameters:
         - name: title
           in: path

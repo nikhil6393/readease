@@ -55,3 +55,7 @@ We added `apps/web/vercel.json` with a catch-all rewrite to `/index.html` so Rea
 ### 2026-12-13 — Readable Layout Lock (`left-align`, `65ch`, underlined links)
 
 We added `readableLayout` (default `true`, toggleable in the popup) to `apps/extension/content/content.js` and `shared/defaults.js` to enforce left alignment (removing justified text), cap paragraph/list measure at `65ch`, and keep links underlined across all themes.
+
+### 2026-12-14 — A/B Study Metrics, `X-Cache` Header, and `Alt+B` Bypass
+
+To support controlled before/after evaluation without compromising anonymity, migration `008_study_ab_metrics.sql` extends `study_ratings` with `condition` (`baseline` | `readease`), `word_count`, and `comprehension_correct` while preserving the absence of any `user_id` column, paired with an authenticated `GET /v1/study/export` CSV/JSON endpoint and `StudyPage` in `apps/web`. Cached lookups on `GET /v1/words/:word` and `GET /v1/summary/:title` emit `X-Cache: HIT | MISS` headers by observing whether `cache.getOrFetch` runs an upstream fetcher. In `apps/extension/content/content.js`, `Alt+B` toggles an in-memory bypass flag so users can compare original and styled pages instantly without mutating saved settings.

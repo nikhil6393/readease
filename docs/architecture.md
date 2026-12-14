@@ -16,7 +16,7 @@
    - **Server & Plugins (`src/server.js`, `src/app.js`, `src/plugins/`):** Fastify with `@fastify/helmet`, origin-restricted `@fastify/cors`, `@fastify/rate-limit`, JWT `authenticate`/`optionalAuthenticate` decorators (`auth.js`), authorization header redaction, and unified `{ error: { code, message } }` handler (`errors.js`).
    - **Routes (`src/routes/`):** `health.js`, `auth.js`, `profiles.js`, `wordlist.js`, `account.js`, `study.js`, `words.js`, `writing.js`.
    - **Services (`src/services/`):** `auth.js`, `cache.js` (single-flight PostgreSQL `api_cache`), `http.js`, and the 6 outside API clients (`dictionary.js`, `datamuse.js`, `wiki.js`, `arasaac.js`, `languagetool.js`, `translate.js`).
-   - **Database (`src/db/`):** `pool.js`, `migrate.js`, `migrations/001`–`007`, and parameterized repositories (`auth-repo.js`, `profiles-repo.js`, `wordlist-repo.js`, `account-repo.js`, `study-repo.js`).
+   - **Database (`src/db/`):** `pool.js`, `migrate.js`, `migrations/001`–`008`, and parameterized repositories (`auth-repo.js`, `profiles-repo.js`, `wordlist-repo.js`, `account-repo.js`, `study-repo.js`).
 
 4. **Web Dashboard (`apps/web`)**
    - React + Vite + React Router app (`src/api/client.js`, `components/`, `pages/`, `styles/tokens.css`, `styles/app.css`) with Vitest unit tests and a Playwright E2E spec.
