@@ -71,11 +71,13 @@ test("GET /v1/words/:word returns full card and caches repeat lookups", async ()
   const app = await buildApp(baseConfig, { pool: {}, cache: makeFakeCache(), services });
   const first = await app.inject({ method: "GET", url: "/v1/words/Reading" });
   assert.equal(first.statusCode, 200);
+  assert.equal(first.headers["x-cache"], "MISS");
   assert.equal(first.json().word, "reading");
   assert.deepEqual(first.json().missing, ["audioUrl"]);
 
   const second = await app.inject({ method: "GET", url: "/v1/words/reading" });
   assert.equal(second.statusCode, 200);
+  assert.equal(second.headers["x-cache"], "HIT");
   assert.equal(dictCalls, 1);
 
   const bad = await app.inject({ method: "GET", url: "/v1/words/bad_word!" });
@@ -131,7 +133,12 @@ test("GET /v1/summary/:title, POST /v1/writing/check, and POST /v1/translate", a
 
   const sumOk = await app.inject({ method: "GET", url: "/v1/summary/Reading" });
   assert.equal(sumOk.statusCode, 200);
+  assert.equal(sumOk.headers["x-cache"], "MISS");
   assert.equal(sumOk.json().title, "Reading");
+
+  const sumHit = await app.inject({ method: "GET", url: "/v1/summary/reading" });
+  assert.equal(sumHit.statusCode, 200);
+  assert.equal(sumHit.headers["x-cache"], "HIT");
 
   const checkOk = await app.inject({
     method: "POST",

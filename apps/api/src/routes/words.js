@@ -31,35 +31,37 @@ function buildWordCard(word, [dictRes, synRes, metaRes, picRes]) {
 export async function wordsRoutes(app, options) {
   const { cache, services } = options;
 
-  app.get(API_ROUTES.WORD, async (request) => {
+  app.get(API_ROUTES.WORD, async (request, reply) => {
     const { word } = wordParamSchema.parse(request.params);
     const keyWord = word.toLowerCase();
+    let cacheMiss = false;
+    const cached = (key, api, fn) =>
+      cache.getOrFetch(key, api, THIRTY_DAYS, () => {
+        cacheMiss = true;
+        return fn();
+      });
     const settled = await Promise.allSettled([
-      cache.getOrFetch(`dictionary:${keyWord}`, "dictionary", THIRTY_DAYS, () =>
-        services.lookupWord(keyWord)
-      ),
-      cache.getOrFetch(`datamuse-ml:${keyWord}`, "datamuse", THIRTY_DAYS, () =>
-        services.getSynonyms(keyWord)
-      ),
-      cache.getOrFetch(`datamuse-sf:${keyWord}`, "datamuse", THIRTY_DAYS, () =>
-        services.getWordMeta(keyWord)
-      ),
-      cache.getOrFetch(`arasaac:${keyWord}`, "arasaac", THIRTY_DAYS, () =>
-        services.getPictogram(keyWord)
-      ),
+      cached(`dictionary:${keyWord}`, "dictionary", () => services.lookupWord(keyWord)),
+      cached(`datamuse-ml:${keyWord}`, "datamuse", () => services.getSynonyms(keyWord)),
+      cached(`datamuse-sf:${keyWord}`, "datamuse", () => services.getWordMeta(keyWord)),
+      cached(`arasaac:${keyWord}`, "arasaac", () => services.getPictogram(keyWord)),
     ]);
+    reply.header("X-Cache", cacheMiss ? "MISS" : "HIT");
     const card = buildWordCard(keyWord, settled);
     const hasAnyData = card.missing.length < 7;
     if (!hasAnyData) throw new AppError(404, "NOT_FOUND", "Word not found.");
     return card;
   });
 
-  app.get(API_ROUTES.SUMMARY, async (request) => {
+  app.get(API_ROUTES.SUMMARY, async (request, reply) => {
     const { title } = summaryParamSchema.parse(request.params);
     const keyTitle = title.toLowerCase();
-    const summary = await cache.getOrFetch(`wiki:${keyTitle}`, "wiki", THIRTY_DAYS, () =>
-      services.getSimpleSummary(title)
-    );
+    let cacheMiss = false;
+    const summary = await cache.getOrFetch(`wiki:${keyTitle}`, "wiki", THIRTY_DAYS, () => {
+      cacheMiss = true;
+      return services.getSimpleSummary(title);
+    });
+    reply.header("X-Cache", cacheMiss ? "MISS" : "HIT");
     if (!summary) throw new AppError(404, "NOT_FOUND", "No simple summary found.");
     return summary;
   });
