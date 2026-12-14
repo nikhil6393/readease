@@ -9,6 +9,7 @@ export function SidebarLayout({ email, onSignOut, children }) {
         <nav className="nav">
           <NavLink to="/profiles">Profiles</NavLink>
           <NavLink to="/words">Saved words</NavLink>
+          <NavLink to="/study">Study</NavLink>
           <NavLink to="/account">Account</NavLink>
         </nav>
         <button type="button" onClick={onSignOut}>

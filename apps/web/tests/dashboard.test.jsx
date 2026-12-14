@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createWebApiClient } from "../src/api/client.js";
 import { AuthPage } from "../src/pages/AuthPage.jsx";
 import { AccountPage } from "../src/pages/AccountPage.jsx";
+import { StudyPage, calcWpm } from "../src/pages/StudyPage.jsx";
 
 function makeMemoryStorage() {
   const map = new Map();
@@ -100,5 +101,27 @@ describe("AccountPage", () => {
     fireEvent.click(deleteBtn);
     await waitFor(() => expect(onDeleted).toHaveBeenCalledTimes(1));
     expect(fakeClient.clearSession).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("StudyPage", () => {
+  it("computes WPM and records consent plus baseline passage rating", async () => {
+    expect(calcWpm(120, 60)).toBe(120);
+    const fakeClient = { request: vi.fn(async () => ({ ok: true, status: 201, data: {} })) };
+    render(<StudyPage client={fakeClient} />);
+
+    fireEvent.click(screen.getByRole("checkbox"));
+    await waitFor(() =>
+      expect(screen.getByText("Passage A (Standard layout)")).toBeInTheDocument()
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Start reading" }));
+    fireEvent.click(screen.getByRole("button", { name: "Finish reading" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save passage result" }));
+
+    await waitFor(() =>
+      expect(screen.getByText("Passage B (ReadEase layout)")).toBeInTheDocument()
+    );
+    expect(fakeClient.request).toHaveBeenCalledWith("/v1/study/ratings", expect.any(Object));
   });
 });

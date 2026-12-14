@@ -31,9 +31,19 @@ test("study ratings require consent and store no user reference", async () => {
       return consents.get(uid) === true;
     },
     async addRating(data) {
-      const row = { id: crypto.randomUUID(), anonymousId: crypto.randomUUID(), ...data };
+      const wpm = data.wordCount ? Math.round((data.wordCount * 60) / data.readingSeconds) : null;
+      const row = {
+        id: crypto.randomUUID(),
+        anonymousId: crypto.randomUUID(),
+        wpm,
+        createdAt: new Date().toISOString(),
+        ...data,
+      };
       ratings.push(row);
       return row;
+    },
+    async listRatings() {
+      return ratings;
     },
   };
 
@@ -63,12 +73,31 @@ test("study ratings require consent and store no user reference", async () => {
     method: "POST",
     url: "/v1/study/ratings",
     headers: auth,
-    payload: { font: "lexend", theme: "cream", comfortScore: 5, readingSeconds: 90 },
+    payload: {
+      font: "lexend",
+      theme: "cream",
+      comfortScore: 5,
+      readingSeconds: 90,
+      condition: "readease",
+      wordCount: 150,
+      comprehensionCorrect: true,
+    },
   });
   assert.equal(created.statusCode, 201);
   assert.equal(ratings.length, 1);
   assert.equal("userId" in ratings[0], false);
+  assert.equal(ratings[0].wpm, 100);
   assert.ok(ratings[0].anonymousId);
+
+  const csvRes = await app.inject({
+    method: "GET",
+    url: "/v1/study/export?format=csv",
+    headers: auth,
+  });
+  assert.equal(csvRes.statusCode, 200);
+  assert.match(csvRes.headers["content-type"], /text\/csv/);
+  assert.match(csvRes.body, /anonymous_id,condition,font,theme/);
+  assert.match(csvRes.body, /readease,lexend,cream,5,90,150,100,true/);
 
   await app.inject({
     method: "POST",

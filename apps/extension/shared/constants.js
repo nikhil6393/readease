@@ -23,6 +23,7 @@
       ACCOUNT_DELETE: "/v1/account",
       STUDY_CONSENT: "/v1/study/consent",
       STUDY_RATINGS: "/v1/study/ratings",
+      STUDY_EXPORT: "/v1/study/export",
       WORD: "/v1/words/:word",
       SUMMARY: "/v1/summary/:title",
       WRITING_CHECK: "/v1/writing/check",

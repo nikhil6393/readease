@@ -14,6 +14,7 @@ export const API_ROUTES = Object.freeze({
   ACCOUNT_DELETE: "/v1/account",
   STUDY_CONSENT: "/v1/study/consent",
   STUDY_RATINGS: "/v1/study/ratings",
+  STUDY_EXPORT: "/v1/study/export",
   WORD: "/v1/words/:word",
   SUMMARY: "/v1/summary/:title",
   WRITING_CHECK: "/v1/writing/check",
@@ -90,6 +91,9 @@ export const studyRatingSchema = z
     theme: z.enum(["cream", "pastelBlue", "pastelYellow", "dark", "custom"]),
     comfortScore: z.number().int().min(1).max(5),
     readingSeconds: z.number().int().min(1).max(3600),
+    condition: z.enum(["baseline", "readease"]).optional().default("readease"),
+    wordCount: z.number().int().min(1).max(5000).optional(),
+    comprehensionCorrect: z.boolean().optional(),
   })
   .strict();
 

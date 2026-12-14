@@ -44,7 +44,7 @@ export function createWebApiClient({
     } catch {
       json = null;
     }
-    return { response, json };
+    return { response, json, text };
   }
 
   async function refresh() {
@@ -73,7 +73,7 @@ export function createWebApiClient({
       if (!accessToken && storage?.getItem(REFRESH_KEY) && allowRetry) {
         await refresh();
       }
-      const { response, json } = await rawFetch(path, options, accessToken);
+      const { response, json, text } = await rawFetch(path, options, accessToken);
       if (response.status === 401 && allowRetry && storage?.getItem(REFRESH_KEY)) {
         const refreshed = await refresh();
         if (refreshed) return request(path, options, false);
@@ -86,7 +86,12 @@ export function createWebApiClient({
           error: json?.error?.message || "Request failed.",
         };
       }
-      return { ok: true, status: response.status, data: json, error: null };
+      return {
+        ok: true,
+        status: response.status,
+        data: json !== null ? json : text || null,
+        error: null,
+      };
     } catch {
       return { ok: false, status: 0, data: null, error: "Server is not available right now." };
     }

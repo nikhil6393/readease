@@ -29,6 +29,7 @@ test("runMigrations applies pending files in sorted order inside transactions", 
     "005_api_cache.sql",
     "006_study_consents.sql",
     "007_study_ratings.sql",
+    "008_study_ab_metrics.sql",
   ]);
   assert.equal(executed[0], "BEGIN");
   assert.equal(executed[1], "RECORD:002_refresh_tokens.sql");
@@ -55,7 +56,7 @@ test(
 
     try {
       const firstRun = await runMigrations(scopedPool);
-      assert.equal(firstRun.length, 7);
+      assert.equal(firstRun.length, 8);
       const secondRun = await runMigrations(scopedPool);
       assert.equal(secondRun.length, 0);
     } finally {
